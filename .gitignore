@@ -1,0 +1,16 @@
+node_modules/
+test-results/
+playwright-report/
+.env*
+*.log
+*.txt
+!THIRD_PARTY_NOTICES.txt
+*.webm
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.docx
+*.pdf
+.DS_Store
+Thumbs.db

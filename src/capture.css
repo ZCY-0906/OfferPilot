@@ -1,0 +1,23 @@
+.record-tools{display:flex;gap:10px;margin:14px 0 0}
+.record-tools button{padding:8px 14px;border:1px solid #ccdbff;background:#f4f7ff;border-radius:10px;color:#2852ce;font-size:14px;font-weight:600}
+.record-tools button:hover{background:#e6eeff;border-color:#9ab4ff}
+.capture-welcome,.studio-frame{background:linear-gradient(140deg,#eef4ff,#e3edff);border-radius:14px;display:grid;gap:12px;justify-items:center;align-content:center;min-height:180px;padding:18px;text-align:center;color:#456181}
+.capture-welcome svg{color:#315ce8}.capture-welcome strong{font-size:18px;color:#17376b}
+.question-copy{font-weight:600;font-size:16px}
+.studio-frame{padding:0;overflow:hidden;position:relative;background:#13203d;min-height:214px}
+.studio-frame video{width:100%;transform:scaleX(-1);max-height:37vh;display:block;object-fit:contain}
+#meter{position:absolute;top:13px;left:14px;border-radius:20px;font-size:13px;background:#0d172bbb;color:white;padding:5px 13px;font-variant-numeric:tabular-nums}
+#meter.recording:before{content:"";display:inline-block;width:9px;height:9px;background:#ff5757;margin-right:7px;border-radius:50%}
+.mic-mark{border-radius:50%;background:#345ee4;color:#fff;padding:21px;box-shadow:0 0 0 13px #5781fb33,0 0 0 28px #5781fb19}
+#studioActions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.stop-record,.stop-record:hover{background:#be354b}
+#caption:not(:empty){color:#54698e;margin:12px 0}
+#transcript{margin-top:14px;overflow-wrap:anywhere}
+#transcript>.check{font-size:13px;font-weight:400;color:#405270}
+.response-player{display:block;width:100%;max-height:36vh;margin:10px 0;border-radius:12px}
+video.response-player{background:#101c30}
+.clip-review{background:#f4f7fd;padding:14px;border-radius:12px;margin:12px 0}
+.clip-review small{font-size:12px}
+.answer:has(.clip-review) textarea{min-height:65px;height:66px}
+.clip-review a{text-decoration:none}
+@media(max-width:530px){.record-tools button{flex:1;padding:8px 5px}.clip-review .between{flex-wrap:wrap}.capture-welcome{min-height:140px}#studioActions{flex-wrap:wrap}.question-copy{font-size:14px}}

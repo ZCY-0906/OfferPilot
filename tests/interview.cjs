@@ -35,7 +35,12 @@ async function main(){
         abort(){this.onend()}
       }
     })
+    // Simulate a user downloading only the entry point, without a sibling src folder.
+    await page.route('file://**/src/**', route => route.abort())
     await page.goto(url)
+    await page.waitForSelector('#answer')
+    assert.equal(await page.locator('link[rel=stylesheet],script[src]').count(),0)
+    assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)')
     const shot=async n=>{
       if(process.env.SHOTS)await page.screenshot({path:path.join(process.env.SHOTS,n+'.png'),fullPage:true})
     }

@@ -142,7 +142,7 @@ function practice(){
  (p.mismatch?'<div class="note">'+ic('Info',16)+'<span>岗位提及 '+p.req.join('/')+' 届，你是 '+esc(c.year)+' 届。投递前请确认届别。</span></div>':'')+
  '<div class="divider">'+btn('evidence','核对简历依据'+ic('ChevronRight',14),'FileText','link')+'</div>'+
  (c.memo?'<details><summary>本场引用的经历</summary><p class="long">'+esc(c.memo)+'</p></details>':'')+'</section></aside></div>'
- return html+'<div class="row safe">'+ic('LockKeyhole',14)+(network?'仅发送文字给已配置的模型。录制文件不会发给模型。':'本地规则出题。录制不上传，选用语音转写时可能联网。')+'</div>'
+ return html+'<div class="row safe">'+ic('LockKeyhole',14)+(network?'仅发送文字给已配置的模型。录制文件不会发给模型。':'本地规则出题。录制不上传，选用语音转写时可能联网。')+'<span>v2.0.1</span></div>'
 }
 function open(title,body,footer=''){
  modal.innerHTML='<div class="between dh"><h2>'+title+'</h2>'+btn('close','','X','ghost','aria-label="关闭"')+'</div><div class="dc">'+body+'<div id="error" class="error" role="alert"></div></div>'+(footer?'<div class="df buttons">'+footer+'</div>':'')
@@ -388,4 +388,5 @@ document.addEventListener('keydown',e=>{if(!e.isComposing&&e.target.id==='answer
 modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren()})
 if(window.speechSynthesis)speechSynthesis.getVoices()
 render()
+$('header').hidden=false
 })()

@@ -64,6 +64,7 @@ async function main(){
     await page.click('[data-do="target:0"]')
     assert.match(await page.innerText('.ask h2'),/访谈/)
     await page.click('[data-do="settings"]')
+    await page.click('dialog details summary')
     await page.click('[data-do="wipe"]')
     await page.click('#agree')
     console.log('PASS: standalone file import, condition checks and targeted practice')

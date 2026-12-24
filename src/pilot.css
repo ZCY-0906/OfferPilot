@@ -73,6 +73,24 @@ details{margin:12px 0 0}summary{cursor:pointer;color:#465e84;font-weight:600;lin
 details p{margin-top:8px}
 dialog{width:min(640px,94vw);max-height:91dvh;border:1px solid #d8e1ee;border-radius:19px;padding:0;color:var(--ink);box-shadow:0 18px 90px #0e21483b}
 dialog::backdrop{background:#16254666;backdrop-filter:blur(3px)}
+dialog[open]:has(#connection-status){display:flex;flex-direction:column;overflow:hidden}
+dialog:has(#connection-status) .dc{min-height:0;overflow:auto;scroll-padding-block:12px}
+dialog:has(#connection-status) .df,dialog:has(#connection-status) .dh{flex:none;position:static}
+#connection-status{flex:1 0 100%;font-size:13px;padding:8px 11px;border-radius:8px;line-height:1.6;overflow-wrap:anywhere}
+#connection-status:empty{display:none}
+#connection-status.bad{background:#fff0ed;color:#a52b1a}
+#connection-status.good{background:#e8f7f0;color:#0b654b}
+#connection-status.pending{background:#edf3ff;color:#274ca5}
+#modal input[aria-invalid=true]{border-color:#c33832;outline:2px solid #f6afa9}
+.probe-row{display:flex;align-items:center;gap:13px;margin:14px 0 19px}
+.probe-row small{line-height:1.6}
+#mode.model-on{color:var(--b);font-weight:600}
+#mode.model-on .dot{background:var(--b);box-shadow:0 0 0 4px var(--pale)}
+@media(max-width:510px),(max-height:570px){
+ dialog:has(#connection-status) .df,dialog:has(#connection-status) .dh{padding:10px 13px}
+ dialog:has(#connection-status) .df button{padding:9px 10px;font-size:13px}
+ .probe-row{flex-wrap:wrap;gap:6px}
+}
 .dh,.df{padding:18px 24px;position:sticky;background:#fff;z-index:2}.dh{top:0;border-bottom:1px solid var(--border)}.df{bottom:0;border-top:1px solid var(--border)}
 .dc{padding:19px 24px 22px}.dc>p,.dc>.info,.dc>.note{margin:0 0 13px}.dc h3{margin:16px 0 9px}
 label{display:block;margin-bottom:13px;font-weight:600;font-size:13.5px}

@@ -25,7 +25,7 @@ function create(c){return {id:Date.now()+'-'+Math.random().toString(36).slice(2,
 function init(){return {current:create({...base}),history:[],notes:[]}}
 let st=init(),disk=true
 try{let old=JSON.parse(localStorage.getItem(key)); if(old?.current?.c&&old.history&&old.notes)st=old}catch{disk=false}
-let page='practice',reportId='',network=null,controller=null,busy=false,message='',showHint=false,prevSpeak=null,toastTimer
+let page=(st.current.rows.length||st.current.draft)?'practice':'match',reportId='',network=null,controller=null,busy=false,message='',showHint=false,prevSpeak=null,toastTimer
 const cur=()=>st.current, finished=()=>st.history.find(h=>h.id===reportId)
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(st));disk=true}catch{disk=false}}
 const toast=t=>{clearTimeout(toastTimer);$('#notice').textContent=t;toastTimer=setTimeout(()=>$('#notice').textContent='',3600)}
@@ -105,15 +105,27 @@ function hint(now,c){
  return '从一个具体场景切入，交代你观察到的现象、亲自做的动作和判断依据。可结合 '+quote(profile(c).event)+' 展开。'
 }
 const pack=i=>String(i+1).padStart(2,'0')
+const desk=materialDesk({esc,ic,btn,base,cur,notes:()=>st.notes.filter(n=>n.ok),toast,start(c,focus){
+ const run=()=>{
+  replace(c)
+  if(focus){
+   cur().now={label:focus.label,q:focus.question,why:'来自岗位要求「'+focus.requirement+'」',origin:'本地'}
+   save();render(true)
+  }
+ }
+ if(hasProgress())confirmBox('切换面试？','当前回答会归档。未提交的草稿和临时录制不会保留。','开始新面试',run)
+ else run()
+}})
 function top(){
- $('#nav').innerHTML=[['practice','面试练习','MessagesSquare'],['notes','经历档案','NotebookTabs'],['history','复盘记录','History']].map(([a,t,i])=>btn(a,t,i,(page===a||page==='report'&&a==='history')?'active':'')).join('')
+ $('#nav').innerHTML=[['match','简历分析','FileText'],['practice','面试练习','MessagesSquare'],['notes','经历档案','NotebookTabs'],['history','复盘记录','History']].map(([a,t,i])=>btn(a,t,i,(page===a||page==='report'&&a==='history')?'active':'')).join('')
  $('#mode').innerHTML='<span class="dot"></span>'+(network?'模型模式':'本地模式')+ic('Settings2',18)
 }
 function head(title,sub,cta){return '<div class="between heading"><div><h1>'+title+'</h1><div class="row sub">'+sub+'</div></div>'+cta+'</div>'}
 function render(scroll=false){
  top();stopVoice()
  if(page==='report'&&!finished())page='history'
- app.innerHTML=page==='practice'?practice():page==='notes'?notesPage():page==='report'?reportPage(finished()):historyPage()
+ app.innerHTML=page==='match'?desk.html():page==='practice'?practice():page==='notes'?notesPage():page==='report'?reportPage(finished()):historyPage()
+ if(page==='match')desk.bind()
  if(!disk)app.insertAdjacentHTML('afterbegin','<p class="note">浏览器存储不可用或已满。请在关闭页面前导出复盘。</p>')
  if(scroll)window.scrollTo(0,0)
  if(busy)document.querySelectorAll('button:not([data-do="abort"]),#answer').forEach(b=>b.disabled=true)
@@ -142,7 +154,7 @@ function practice(){
  (p.mismatch?'<div class="note">'+ic('Info',16)+'<span>岗位提及 '+p.req.join('/')+' 届，你是 '+esc(c.year)+' 届。投递前请确认届别。</span></div>':'')+
  '<div class="divider">'+btn('evidence','核对简历依据'+ic('ChevronRight',14),'FileText','link')+'</div>'+
  (c.memo?'<details><summary>本场引用的经历</summary><p class="long">'+esc(c.memo)+'</p></details>':'')+'</section></aside></div>'
- return html+'<div class="row safe">'+ic('LockKeyhole',14)+(network?'仅发送文字给已配置的模型。录制文件不会发给模型。':'本地规则出题。录制不上传，选用语音转写时可能联网。')+'<span>v2.0.1</span></div>'
+ return html+'<div class="row safe">'+ic('LockKeyhole',14)+(network?'仅发送文字给已配置的模型。录制文件不会发给模型。':'本地规则出题。录制不上传，选用语音转写时可能联网。')+'<span>v2.1.0</span></div>'
 }
 function open(title,body,footer=''){
  modal.innerHTML='<div class="between dh"><h2>'+title+'</h2>'+btn('close','','X','ghost','aria-label="关闭"')+'</div><div class="dc">'+body+'<div id="error" class="error" role="alert"></div></div>'+(footer?'<div class="df buttons">'+footer+'</div>':'')
@@ -166,26 +178,6 @@ function evidence(){
   return '<section class="divider"><div class="between"><h3>'+esc(x)+'</h3><span class="'+(matched?'chip ok':'warm')+'">'+(matched?'有相关表述':'待补充')+'</span></div><p class="source long">'+(matched?esc(matched):'暂未匹配到直接表述。试着找一个能说明这项能力的具体场景。')+'</p></section>'
  }).join('')
  open('岗位要求与简历依据','<p class="info">按关键词查找简历与本场引用的经历。匹配到的是原文片段，不代表这项能力已经得到验证。</p>'+ (found||'<p>没有识别到常见的岗位能力词。请补充岗位具体职责。</p>')+'<div class="divider"><h3>岗位原文</h3><p class="source long">'+esc(c.jd)+'</p></div>',btn('edit','编辑资料','Pencil')+btn('close','继续练习',null,'primary'))
-}
-function editor(type){
- let orig=cur().c,edit=type==='edit',c=edit?orig:type==='demo'?base:type==='own'?{...orig,jd:'',company:'',role:'',memo:''}:{kind:'业务一面',year:orig.year,resume:''}
- let options=st.notes.filter(n=>n.ok)
- open(edit?'面试资料':'新建面试',
- '<div class="between" style="margin-bottom:14px"><small>建议先去掉姓名、电话及公司机密。</small><div class="row">'+btn('demo','校园示例',null,'link')+btn('own','沿用简历',null,'link')+'</div></div>'+
- '<div class="split">'+field('目标岗位 *','role',c.role,'例如 AI 产品经理实习生')+field('目标公司','company',c.company,'公司或团队')+'</div><div class="split">'+field('毕业年份（可选）','year',c.year,'例如 2029',4)+'<label>面试类型<select id="kind"><option>业务一面</option><option '+(c.kind==='HR 面'?'selected':'')+'>HR 面</option></select></label></div>'+
- area('简历或项目经历 *','resume',c.resume,4,'粘贴你能确认的经历，建议每段经历单独一行。')+area('岗位描述 *','jd',c.jd,4,'粘贴岗位职责和要求…')+
- (options.length?'<label>带入已确认的经历（可选）<select id="memo"><option value="">不带入</option>'+options.map(n=>'<option '+(c.memo===n.text?'selected':'')+' value="'+esc(n.text)+'">'+esc(short(n.text,60))+'</option>').join('')+'</select></label>':'')+
- '<div id="live"></div>'+(hasProgress()?'<div class="note">开始后会替换当前练习。已提交的回答将保留为未完成记录，未提交的草稿和录制将丢弃。</div>':''),
- btn('close','返回')+btn('begin','开始面试','ArrowRight','primary'))
- let live=()=>{let d=readForm(),p=profile(d);$('#live').innerHTML=(p.mismatch?'<p class="note">请核实毕业要求。岗位提及 '+p.req.join('/')+' 届，填写的是 '+esc(d.year)+' 届。</p>':'')+(p.fields.length?'<div class="row tags">'+p.fields.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><small>根据岗位关键词提取，仅供选题。</small>':'')}
- ;['jd','year'].forEach(x=>$('#'+x).oninput=live);live()
-}
-function readForm(){return {role:v('role'),company:v('company'),year:v('year'),kind:v('kind'),jd:v('jd'),resume:v('resume'),memo:$('#memo')?v('memo'):'',sample:v('resume')===base.resume&&v('role')===base.role}}
-function begin(){
- const c=readForm()
- if(!c.role||!c.resume||!c.jd)return err('请填入岗位、简历经历和岗位描述。')
- if(c.year&&!/^20\d\d$/.test(c.year))return err('请填写四位毕业年份，或留空。')
- modal.close();replace(c)
 }
 function replace(c){
  practiceMedia.discard(cur())
@@ -351,14 +343,17 @@ function action(name){
   break
  case 'discardMedia':practiceMedia.discard(s);render();break
  case 'close':modal.close();break
- case 'practice':case 'notes':case 'history':go(act);break
- case 'new':case 'own':case 'edit':case 'demo':editor(act);break
- case 'begin':begin();break
+ case 'match':case 'practice':case 'notes':case 'history':go(act);break
+ case 'new':desk.reset();go('match');break
+ case 'edit':if(modal.open)modal.close();desk.reset(cur().c);go('match');break
+ case 'analyse':case 'target':case 'train':case 'load-demo':case 'load-current':case 'back-edit':
+ case 'clear-jd':case 'clear-resume':case 'expand-jd':case 'expand-resume':
+  desk.act(act,i,()=>render(true));break
  case 'evidence':evidence();break
  case 'settings':settings();break
  case 'enable':enable();break
  case 'offline':network=null;message='';modal.close();render();toast('已切换至本地模式');break
- case 'wipe':confirmBox('清空本机数据？','将清除所有本地练习、问答记录、经历档案及当前配置。已导出的文件不受影响。','清空',()=>{practiceMedia.clear();network=null;st=init();try{localStorage.removeItem(key)}catch{}go('practice');toast('已恢复到示例面试')});break
+ case 'wipe':confirmBox('清空本机数据？','将清除所有本地练习、问答记录、经历档案及当前配置。已导出的文件不受影响。','清空',()=>{desk.reset();practiceMedia.clear();network=null;st=init();try{localStorage.removeItem(key)}catch{}go('match');toast('已清空本机数据')});break
  case 'swap':{
   const swap=()=>{let q=s.now.q;for(let k=0;k<12&&q===s.now.q;k++)s.now=plan(s.c,s.rows,++s.alt)
   s.draft='';message='';showHint=false;save();render()}

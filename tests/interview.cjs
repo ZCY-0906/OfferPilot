@@ -7,7 +7,7 @@ const assert = require('node:assert/strict')
 async function main(){
   const browser = await chromium.launch({
     executablePath:process.env.CHROME_BIN || undefined, headless:true,
-    args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--disable-accelerated-video-encode']
+    args:['--use-fake-device-for-media-stream=fps=15','--use-fake-ui-for-media-stream','--disable-accelerated-video-encode','--disable-gpu']
   })
   try{
     const url=pathToFileURL(path.resolve(__dirname,process.argv[2]||'../index.html')).href
@@ -21,7 +21,21 @@ async function main(){
       const get=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
       navigator.mediaDevices.getUserMedia=async constraints=>{
         if(window.deny)throw new DOMException('Not allowed','NotAllowedError')
-        let stream=await get(constraints)
+        // Optional deterministic video fixture for headless machines without a working video service.
+        let stream
+        if(constraints.video&&window.canvasFixture){
+          stream=await get({audio:constraints.audio})
+          const canvas=document.createElement('canvas')
+          canvas.width=640;canvas.height=360
+          const ctx=canvas.getContext('2d')
+          const track=canvas.captureStream(15).getVideoTracks()[0]
+          const frame=setInterval(()=>{
+            if(track.readyState==='ended'){clearInterval(frame);return}
+            ctx.fillStyle='#5278db';ctx.fillRect(0,0,640,360)
+            ctx.fillStyle='#fff';ctx.fillText(String(performance.now()),80,120)
+          },65)
+          stream.addTrack(track)
+        }else stream=await get(constraints)
         window.tracks.push(...stream.getTracks())
         return stream
       }
@@ -37,7 +51,23 @@ async function main(){
     })
     // Simulate a user downloading only the entry point, without a sibling src folder.
     await page.route('file://**/src/**', route => route.abort())
+    if(process.env.CANVAS_VIDEO)await page.addInitScript(()=>{window.canvasFixture=true})
     await page.goto(url)
+    if(process.env.SHOTS)await page.screenshot({path:path.join(process.env.SHOTS,'import.png'),fullPage:true})
+    await page.waitForSelector('#mat-resume')
+    await page.setInputFiles('#file-resume',{name:'sample.md',mimeType:'text/markdown',buffer:Buffer.from('2029届硕士，每周可到岗5天，实习6个月。负责用户访谈、归纳原始反馈。')})
+    await page.setInputFiles('#file-jd',{name:'role.txt',mimeType:'text/plain',buffer:Buffer.from('产品经理实习生\n2028届本科及以上，每周至少4天，实习3个月。需要用户调研与 SQL。')})
+    await page.waitForSelector('#load-jd:has-text("已提取")')
+    await page.click('[data-do="analyse"]')
+    assert.match(await page.innerText('.mat-results'),/待补充/)
+    assert.match(await page.innerText('.match-summary'),/毕业届别/)
+    await page.click('[data-do="target:0"]')
+    assert.match(await page.innerText('.ask h2'),/访谈/)
+    await page.click('[data-do="settings"]')
+    await page.click('[data-do="wipe"]')
+    await page.click('#agree')
+    console.log('PASS: standalone file import, condition checks and targeted practice')
+    await page.click('[data-do="practice"]')
     await page.waitForSelector('#answer')
     assert.equal(await page.locator('link[rel=stylesheet],script[src]').count(),0)
     assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)')

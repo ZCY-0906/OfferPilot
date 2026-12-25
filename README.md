@@ -14,6 +14,7 @@
 
 | 可下载版本 | 主要功能 |
 |---|---|
+| [v2.1.2](https://github.com/ZCY-0906/OfferPilot/releases/tag/v2.1.2) | 慢响应计时、单轮本地接手、Kimi 思考强度选项与超时保护 |
 | [v2.1.1](https://github.com/ZCY-0906/OfferPilot/releases/tag/v2.1.1) | 修复模型设置提示被遮挡的问题，支持单独测试连接并查看失败原因 |
 | [v2.1.0](https://github.com/ZCY-0906/OfferPilot/releases/tag/v2.1.0) | 双文件导入、本地中英文 OCR、申请条件核对、经历证据对照与定向练习 |
 | [v2.0.1](https://github.com/ZCY-0906/OfferPilot/releases/tag/v2.0.1) | 修复只打开入口文件时界面缺失的问题，保留音视频功能 |
@@ -47,6 +48,10 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 隐私与可选模型
 
+- 正式回答最多等待 120 秒，连接测试最多等待 60 秒。进度条显示的是已用时间。超时后保留草稿，不自动重发。取消等待不保证服务商停止计费。
+- 等待中或失败后可选「本轮用本地继续」。本轮反馈和下一题由本地规则生成，复盘会标出来源。模型设置保持启用，下一次文字提交仍会带上此前的对话，包括本地处理的轮次。如需停止使用外部服务，请在模型设置中切回本地模式。
+- 使用 Moonshot 官方接口的 `kimi-k3.1-pro` 或 `kimi-k3.1-pro-highspeed` 时，默认勾选「Kimi 快速追问」，发送 `reasoning_effort: low`。可取消勾选以恢复服务商默认值。其他模型和第三方地址不添加此参数。参见 [Kimi 模型选择说明](https://www.kimi.com/help/kimi-api/api-model-selection)。
+
 - 原文件在浏览器内处理，不上传。分析页的文字在开始面试后进入本地练习存储。自动遮盖手机号和邮箱可能漏识别，启用外部模型前务必人工脱敏。
 
 - 默认用本地规则。文字练习、简历、岗位描述及档案保存在当前浏览器的 localStorage，未加密。共用设备请在设置中清空数据。
@@ -71,6 +76,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | `src/pilot.css`、`src/capture.css` | 桌面与移动端布局 |
 | `tests/interview.cjs` | Playwright 浏览器冒烟测试 |
 | `tests/settings.cjs` | 桌面和手机尺寸的模型设置、校验提示、模拟连接与追问测试，无需真实密钥 |
+| `tests/latency.cjs` | 通过受控时钟与拦截请求测试慢响应、超时、取消、单轮本地接手和复盘来源 |
 
 运行测试需要 Node.js 和 Playwright。测试使用合成音视频及模拟转写，覆盖设备权限、纯录制提交、转写修改、失败回退、刷新清理及追问。它不验证真人识别准确率或面试效果。
 

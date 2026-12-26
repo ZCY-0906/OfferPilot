@@ -1,0 +1,293 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>OfferPilot · 面试官追问工作台 1.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182b40;background:#f3f6fa;font:15px/1.66 system-ui,'Microsoft YaHei',sans-serif}
+header{background:#102943;color:white}nav,main{width:min(1140px,94%);margin:auto}nav,.line,.actions,.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.line,nav{justify-content:space-between}nav{padding:18px 0}strong.logo{font-size:21px;letter-spacing:-.7px}.plane{color:#81c7ff}main{padding:28px 0 70px}h1,h2,h3,p{margin:0 0 9px}h1{font-size:28px;letter-spacing:-1px}h2{font-size:19px}h3{font-size:16px}small,.note{color:#526980;font-size:13px}nav small{color:#c7d8eb}button,select,textarea{font:inherit;color:inherit;border-radius:9px;border:1px solid #cad5e2;background:white;padding:8px 13px;max-width:100%}button,select,summary,label{cursor:pointer}button:hover{border-color:#3978c8}button{font-weight:600;font-size:14px}button.active,.blue{color:white;background:#205aca;border-color:#205aca}.tabs{border-bottom:1px solid #d7e0eb;margin:12px 0 19px}.tabs button{background:none;border-radius:0;border:0;border-bottom:3px solid transparent;padding:12px 6px;margin-right:12px;color:#50677f}.tabs button.active{color:#1d50bd;border-color:#205aca}
+section,aside,.stat{background:white;border:1px solid #dce4ed;border-radius:15px;padding:21px;min-width:0}aside{align-self:start;padding:13px}section{margin-bottom:14px}
+.split{display:grid;grid-template-columns:235px minmax(0,1fr);gap:17px}.grid,.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stats{grid-template-columns:repeat(3,1fr);margin-bottom:15px}.stat b{font-size:27px;display:block;line-height:1.5;color:#164ba7;font-variant-numeric:tabular-nums}
+aside button{width:100%;text-align:left;border:0;display:block;font-weight:500;margin:4px 0}aside button.active{background:#eaf1ff;color:#154aae;font-weight:650}aside h3{font-size:14px;margin:13px 8px 5px}aside button:hover{background:#edf2f9;color:#15355a}
+.pill{font-size:12px;background:#e5efff;color:#214eaa;font-weight:bold;border-radius:6px;padding:3px 8px;display:inline-block}.flag{color:#95500d;background:#fff1de}.ok{background:#def5ed;color:#08644c}blockquote,.callout{margin:14px 0;padding:14px 17px;background:#f1f6fd;border-left:3px solid #3d78ca;border-radius:5px 11px 11px 5px}blockquote{font-size:17px}summary{color:#2252a2;font-weight:600}details{margin:12px 0}details p{margin:10px 0}textarea{width:100%;resize:vertical;display:block;margin:12px 0;min-height:85px}textarea:focus,select:focus{outline:2px solid #aac9f8}.compare{border:1px solid #d9e2ee;border-radius:12px;padding:15px}.compare p{margin:12px 0}.accent{border-color:#9cbdeb;background:#f6f9ff}.actions{margin:12px 0}input{accent-color:#205aca}label{background:#f0f5fc;padding:6px 10px;border-radius:7px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #e1e8ef}th{background:#f3f7fb}td:first-child{min-width:64px}a{color:#2253b5}.warn{color:#9d4a16}#msg{color:#15664b}li{margin-bottom:8px}ol{padding-left:20px}.actions .warn{margin-left:auto}footer{font-size:13px;color:#526980;margin-top:13px}pre{white-space:pre-wrap;word-break:break-all}button:disabled{opacity:.6}
+@media(max-width:780px){.grid,.split{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap;align-items:center;gap:4px}aside button{width:auto;display:inline-block;margin:1px;font-size:12px;padding:5px 7px}aside h3{width:100%;margin:3px}aside small{display:none}section{padding:15px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:20px}h1{font-size:24px}.tabs{gap:3px}.tabs button{margin:0;font-size:13px}td,th{font-size:12px;padding:5px;overflow-wrap:anywhere}td:first-child{min-width:36px}.actions .warn{margin:0}nav{padding:10px 0}}
+#msg[data-state="wait"]{color:#944713}#msg{margin-bottom:10px}.modes label{border:1px solid #d5e0ee;padding:8px 12px;border-radius:9px}.modes label:has(input:checked){color:#154aae;background:#eaf1ff;border-color:#91adeb}.modes input{accent-color:#205aca}#reasonPanel[hidden],#editPanel[hidden]{display:none}</style>
+<header><nav><strong class="logo"><span class="plane">➤</span> OfferPilot　<span style="font-size:14px;letter-spacing:0">面试官工作台 1.2</span></strong><small>独立实验原型　/　离线规则回放</small></nav></header>
+<main><div class="line"><h1>追问复测 · 回答里还缺什么证据？</h1><button id="export">导出复核记录 ↓</button></div>
+<p class="note">3 场虚构面试 · 12 个追问决策点 · 不联网，不给候选人打分。仅评估提问策略。</p>
+<details><summary>首轮复盘　11 / 12 直接采用 · 1 条退回　查看明细</summary><section><h2>首轮 · 1 人查看来源后复核</h2><p>AI 产品 4/4、用户研究 4/4、数据产品 3/4 直接采用。左侧 A 的 11 条反馈中，脱离岗位 4 条、问题不清 3 条、重复追问 2 条、事实有误和其他各 1 条。右侧 B 退回 1 条，无改写。</p><p class="callout">C02 的两版问法相同。候选人说过先查订单号，仍缺验证刷新是否造成重复上报的证据。120 次事件与 90 个订单的差额不能直接当作重复次数。</p><table><tr><th>题号</th><th>原题 A 的反馈</th><th>首轮 B 决定</th><th>B 退回原因</th></tr><tr><td><button data-sel="5">B03</button></td><td>重复追问</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="2">A04</button></td><td>脱离岗位</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="0">A02</button></td><td>重复追问</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="1">A03</button></td><td>其他</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="3">A05</button></td><td>脱离岗位</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="4">B02</button></td><td>事实有误</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="6">B04</button></td><td>问题不清</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="7">B05</button></td><td>问题不清</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="8">C02</button></td><td>—</td><td>退回</td><td>已得到答案</td></tr><tr><td><button data-sel="9">C03</button></td><td>问题不清</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="10">C04</button></td><td>脱离岗位</td><td>直接采用</td><td>—</td></tr><tr><td><button data-sel="11">C05</button></td><td>脱离岗位</td><td>直接采用</td><td>—</td></tr></table><p class="note">第 5 个开关针对已发现的案例设计。新决定单独导出。</p></section></details><div class="tabs"><button data-tab="0">面试官复核</button><button data-tab="1">策略实验</button><button data-tab="2">问题与验收</button></div>
+<div id="content"></div><div id="output" hidden><section><h3>复核记录 · JSON</h3><p>仅导出已保存决定。records 保留操作历史，latest 按配置和题号保留最后一次决定。按 Ctrl+C 复制到本地文件保存。记录不含简历和完整原始对话。</p><textarea id="json" readonly rows="7"></textarea><button id="done">收起</button></section></div>
+<footer>实验原型使用 v2.1.2 本地规则重放已有记录。新策略只在本页生效。已载入本人确认的 C02 结果。本页新增记录在刷新后丢失，请先导出。请勿填写真实个人信息。</footer></main>
+<script>
+'use strict'
+const short=(s,n=28)=>s.length>n?s.slice(0,n)+'…':s
+const pairs=[
+ ['用户洞察',/需求|用户|调研|洞察|体验|客户/],['产品策略',/策略|产品设计|场景|功能设计/],['模型评测',/评测|评估|模型选型/],['跨团队协作',/协作|合作|协同|沟通|协调/],['数据分析',/数据|指标|统计|埋点|SQL|Excel/i],['提示词',/prompt|提示词/i],['AI 开发',/开发|编程|AI Coding|代码|API|Skill/i],['运营增长',/运营|转化|留存|增长/],['项目推进',/推进|推动|落地|项目管理/],['设计表达',/视觉|原型|Figma|界面/i],['工程能力',/工程|研发|架构|后端|前端|java|python/i],['内容创作',/内容|新媒体|文案|写作/]]
+function profile(c){
+ const fields=pairs.filter(a=>a[1].test(c.jd)).map(a=>a[0])
+ const req=[...c.jd.matchAll(/(20\d{2})\s*届/g)].map(m=>m[1])
+ const mismatch=req.length&&c.year&&!req.includes(c.year)&&!/不限届|届别不限|届及以后|及之后/.test(c.jd)
+ const event=c.resume.split(/\n|。|；/).map(t=>t.trim()).filter(t=>t.length>=7&&!/@|1\d{10}/.test(t)).sort((a,b)=>rank(b)-rank(a))[0]||c.resume.trim().split('\n')[0]
+ function rank(t){return 2*Number(/负责|参与|主导|完成|搭建|制作|协调/.test(t))+Number(/「|《/.test(t))+pairs.filter(p=>p[1].test(c.jd)&&p[1].test(t)).length*.6}
+ const focus=event.match(/[《「“]([^」》”]{1,30})[」》”]/)?.[1]||short(event,22)
+ return {fields,req,mismatch,event,focus}
+}
+const seed=(c)=>c.sample?'做「校园活动助手」时，你是怎么发现同学们在报名时找不到活动地点的？':'简历中提到「'+profile(c).focus+'」。请讲一个具体问题，你是如何发现它的？'
+const bodyList=['项目经历','细节追问','效果评估','判断与取舍','岗位迁移']
+const hrList=['求职动机','个人贡献','协作沟通','困难与反思','职业选择']
+const first=c=>({label:c.kind==='HR 面'?'求职动机':'项目经历',q:c.kind==='HR 面'?'为什么想应聘「'+c.role+'」？请结合你过去的一段经历谈谈。':seed(c),why:'根据简历与岗位设定开场题。',origin:'本地'})
+
+const quote=s=>'「'+short(s.replace(/\s+/g,' '),25)+'」'
+const countClaims=s=>[...s.matchAll(/(\d+(?:\.\d+)?)\s*(项|条|人|次|个|款|轮|分钟|小时|%|％|天|组)/g)].map(m=>[m[1],m[2].replace('％','%')])
+function comparison(answer,prior){
+ for(const [num,unit] of countClaims(answer)){
+  if(['个','次','轮','天','分钟','小时','%','组'].includes(unit))continue
+  for(const [old,u] of countClaims(prior)){
+   if(u===unit&&old!==num&&!answer.includes(old+u)&&!prior.includes(num+unit))return old+u+' 和 '+num+unit
+  }
+ }
+ return ''
+}
+function diagnose(c,rows,answer){
+ const a=answer.trim(),prior=[c.resume,c.memo,...rows.map(x=>x.a)].join('\n')
+ const conflict=comparison(a,prior)
+ const uncertain=/记不清|没印象|不好说|忘了|不确定|不记得|没记住|忘记|待核实|没[有做]过|记不得/.test(a)
+ const value=countClaims(a).length>0, who=/我(?!们)|本人|独立|由我/.test(a),team=/我们|团队|大家/.test(a)
+ const act=/访谈|分析|查看|读了|问了|记录|归纳|对比|收集|回看|观察|发现|拆解|设计|搭建|标注|负责|测试|验证|制定|调整|复现|整理|改了|沟通|拉取|查看|询问|提出|做了|优化|开发|沟通|调研|分类|查了/.test(a)
+ const proof=/反馈|样本|对照|前后|日志|记录|访谈|原话|数据|对比|留言|截图|案例|实验|工单|基线|测试集|试用/.test(a)
+ const impact=/结果|提升|下降|发现|最终|减少|增加|缩短|改为|改善|降低|验证|决定|结论|失败|变化/.test(a)
+ const gap=/超纲|没学|看不懂|知识范围|学段|年级|没教|超出/.test(a),direct=/直接.{0,5}(答案|结论)|自主思考|引导|启发/.test(a)
+ let comment=''
+ if(!a)comment='本轮跳过。下次先给一个真实例子，交代你负责的部分。'
+ else if(conflict)comment='材料中出现 '+conflict+'。两者可能指不同范围，下次分别说明对象和统计口径。'
+ else if(uncertain)comment='把记不清的部分单独列出。可以先说确定做过的动作，以及可以回查的记录。'
+ else if(team&&!who)comment='这段回答谈到了团队。再补一句你自己负责哪一步，交付了什么。'
+ else if(a.length<14)comment='回答较短。试着补充当时的场景、具体动作和观察到的结果。'
+ else if(value&&!/来源|抽样|样本|分母|统计|来自|记录|日志|按.+计算/.test(a))comment='回答中有数字，补充统计范围、数据来源与口径，让听者能复核。'
+ else if(!act)comment='可以补一个由你做出的具体判断，以及你是如何执行的。'
+ else if(!proof)comment='补一个可核对的细节，例如当时的原话、对比样本或测试记录。'
+ else if(!impact)comment='已经提到了行动和依据。再说明这些信息怎样改变你的下一步决定。'
+ else comment='这段回答包含行动和依据。再讲一个反例或局限，说明结论适用于什么范围。'
+ return {conflict,uncertain,value,team,who,act,proof,impact,gap,direct,comment}
+}
+function plan(c,rows,alt=0){
+ const i=rows.length,p=profile(c),last=rows.at(-1)||{},a=last.a||'',d=last.d||{},hr=c.kind==='HR 面'
+ const topic=p.fields[0]||short(c.jd.split(/[。；\n]/)[0],16),topic2=p.fields[1]||'任务优先级'
+ const t=p.focus, end='「'+short(c.role,26)+'」', project='「'+t+'」',old=rows.map(r=>r.q)
+ let list=[]
+ const add=(label,q,why)=>{if(!old.includes(q)&&!list.some(x=>x.q===q))list.push({label,q,why,origin:'本地'})}
+ if(!i)add(first(c).label,first(c).q,first(c).why)
+ if(i&&a){
+  const nugget=a.split(/[。！？；\n，]/).map(s=>s.trim()).find(s=>s.length>6)||a
+  if(d.conflict)add('事实核对','你在材料和回答中分别提到 '+d.conflict+'。它们指的是同一件事吗？请说明各自的统计范围。','检测到相同单位的不同数值，需核实是否可比。')
+  if(d.uncertain)add('事实核对','先放下不确定的部分。能回忆一个你亲手完成的步骤，或一份可以回查的交付物吗？','上一轮提到记忆不确定，先确认有依据的经历。')
+  if(d.team&&!d.who)add('个人贡献','你刚刚提到了团队的工作。具体到你本人，哪一个决策是你推动的？','回答使用了团队视角，尚需区分个人贡献。')
+  if((d.direct||d.gap)&&i<4&&/学生|教[学育]|讲题|解题|学段/.test(c.resume+c.jd+a)){
+   if(d.gap)add('策略追问','如果学生还没学过 AI 给出的正确解法，你会如何让模型换一种讲法，同时保证答案仍然正确？','根据回答中的知识范围问题，考察策略设计。')
+   if(d.direct)add('情境追问','学生只想核对答案时，逐步追问可能让人烦躁。你会如何判断该直接回答还是先提示？','上一轮谈到教学引导，换一种用户意图检验策略。')
+  }
+  if(d.value&&i<4)add('效果核验','你提到'+quote(nugget)+'。这个数字是怎样得到的？如果重新统计，你会先核对什么？','上轮出现量化信息，核对计算方法和范围。')
+  if(i<3&&a.length<15)add('细节追问','关于'+quote(a)+'，能用一个具体场景说明当时发生了什么、你做了什么吗？','上轮回答较短，优先补充细节。')
+  if(i===1&&/prompt|提示词|模型评测|评测指标|大模型/i.test(a))add('策略追问','请用一个具体案例说明，怎样区分模型能力不足和提示词设计不当？','上一轮涉及模型策略，继续追问问题归因。')
+  if(i===1)add('细节追问','你刚才提到'+quote(nugget)+'。能举一个具体例子，说明你依据什么做出判断吗？','沿用上轮回答中的原话，确认判断依据。')
+ }
+ if(hr){
+  const q=['结合'+project+'，你的哪项优势最适合'+end+'？','回顾'+project+'，你最有成就感的一件事是什么？','请讲一次合作分歧。你是怎么让双方对下一步达成一致的？','回看这段经历，哪一次判断不够准确？你后来怎么调整？','如果拿到两个实习机会，你最看重哪些因素？为什么？']
+  add(hrList[i],q[i],'结合岗位要求和过往经历展开。')
+ }else{
+  const q=['为什么选择做'+project+'？请描述一个能代表用户需求的场景。','在'+project+'中，你尝试过哪些方案，为什么最终选择了其中一个？','针对'+project+'，你如何判断方案有效？请说明一个指标和对照方式。','如果研发资源只够做一个改动，你会优先改什么？会放弃什么？','把这段经验用在'+end+'上，围绕“'+topic+'”，你入职第一周会验证哪个假设？']
+  add(bodyList[i],q[i],'结合目标岗位的核心能力提问。')
+ }
+ add('岗位理解','从'+end+'的职责看，你觉得“'+topic2+'”最难的环节是什么？如何应对？','根据岗位描述提问。')
+ add('反思与取舍','如果重做'+project+'，你会删掉哪个环节，为什么？','考察方案取舍。')
+ add('协作沟通','如果同事不同意你的方案，你会用哪些证据推动讨论？','考察协作过程。')
+ add('场景迁移','请从实际用户的角度，给'+end+'提出一个可以低成本验证的改进方案。','考察场景设计。')
+ add('个人成长','在准备'+end+'时，你发现自己最需要补齐什么？怎样检验学习效果？','考察自我认知。')
+ return list[alt%list.length]
+}
+
+function normal(q){return q.replace(/「[^」]*」/g,'').replace(/[\s，。？：；！]/g,'')}
+const isNum=q=>q.includes('这个数字是怎样得到的')
+function suggest(c,rows,flags){
+ const {a,q:previous,d}=rows.at(-1)
+ const A=plan(c,rows)
+ const change=(label,q,why)=>({label,q,why})
+ // Hard conflicts, genuine uncertainty and unclear ownership keep priority.
+ if(d.conflict)return A
+ if(d.uncertain){
+  const cleaned=a.replace(/不确定(性|表述|措辞|语气|用语|表达|样本|标签)/g,'')
+  if(!(flags&2)||diagnose(c,rows.slice(0,-1),cleaned).uncertain)return A
+  if(/盲评|评审|比例|标注/.test(a))return change('口径界定','怎样界定应纳入分母的表述，才能让两位评审按同一标准判断？','原话在描述标注对象，未明确说记不清。核对指标定义。')
+  return change('概念界定','你会用哪个边界案例解释这个概念？','先核对术语含义，避免推断候选人遗忘。')
+ }
+ if(d.team&&!d.who)return A
+function verifyOrder(a,c,flags,A){
+ if((flags&16)&&/数据|分析/.test(c.role)&&isNum(A.q)&&
+   /(?:刷新[^。！？]{0,12}(?:可能|或许|疑似)|(?:可能|怀疑|猜测)[^。！？]{0,10}刷新)[^。！？]{0,12}重复(?:上报|埋点)/.test(a)&&
+   /(?:查了|查过|核对了|检查了|比对了|看过)订单号|(?:按|用)订单号(?:核对了|查了|比对了)/.test(a)&&
+   !/确认|排除|证实|已验证|验证了|并非|并不|没有|没查|未查|尚未|还没|不是|无法|不可能/.test(a)){
+   return {label:'假设验证',q:'你会怎样用订单号验证，刷新成功页是否导致了重复上报？',why:'回答已说明先查订单号。刷新导致重复上报仍是假设，追问验证方法。'}
+ }
+}
+ const verified=verifyOrder(a,c,flags,A);if(verified)return verified
+ if(isNum(A.q)){
+  if((flags&1)&&normal(A.q)===normal(previous)){
+   if((flags&4)&&/用户研究|用研/.test(c.role)&&/访谈|招募/.test(a))return change('样本偏差','这批受访者的共同特征，可能让你漏掉哪类用户的需求？','上轮已问统计口径。补查招募偏差对结论的影响。')
+   if((flags&4)&&/数据|分析/.test(c.role)&&/订单|去重|用户数/.test(a))return change('指标边界','如果要从订单数推算报名用户数，还需要哪些信息？','上轮已核对统计口径。检查从订单到用户的推断边界。')
+   return change('决策依据','这组数字具体影响了你做的哪项决定？','上轮已经问过统计口径，转向决策过程。')
+  }
+  const unit=a.split(/[，。；！？]/).find(x=>countClaims(x).length)
+  if((flags&8)&&unit)return change('统计口径','你提到「'+unit+'」。这个数字是怎样得到的？如果重新统计，你会先核对什么？','引用包含数量的原句，便于核对。')
+  return A
+ }
+ if(flags&4){
+  if(/AI|模型/i.test(c.role)&&/错误|模型|标注/.test(a)){
+   if(/研发|优先/.test(a))return change('验收条件','你会如何把这个优先级写成研发能直接验收的规则？','从个人取舍进一步核对交付。')
+   if(/标注/.test(a))return change('评审一致性','两位标注员判断不同的时候，你会怎样裁决？','确认标准能否复现。')
+   return change('错误归因','你会如何区分原始转写错误和摘要改写带来的偏差？','从举例转向模型错误归因。')
+  }
+  if(/用户研究|用研/.test(c.role)){
+   if(/文案|原版|改成/.test(a))return change('验证设计','你会观察哪个行为，判断新文案减少了误解？','从设计方案转到验证方法。')
+   if(/补招|样本/.test(a))return change('招募设计','你会如何设置筛选条件，才能招到之前没有覆盖的人？','从样本缺口转到招募执行。')
+  }
+  if(/数据|分析/.test(c.role)){
+   if(/补历史|验收/.test(a))return change('数据验收','修复后，你会用哪一项独立记录验证看板数字？','核对数据质量和验收依据。')
+   if(/转化率|去重用户/.test(a))return change('漏斗定义','如果访客跨天报名，当前统计窗口会怎样影响转化率？','核对漏斗时间边界。')
+  }
+ }
+ return A
+}
+function replay(inputs,flags){
+ return inputs.flatMap((c,i)=>c.local.slice(0,-1).map(({q,a},k)=>{
+  const rows=c.local.slice(0,k+1).map((r,j)=>({...r,d:diagnose(c,c.local.slice(0,j),r.a)}))
+  return {id:'ABC'[i]+'0'+(k+2),i,n:k+1,role:c.role,q,a,A:plan(c,rows),B:suggest(c,rows,flags)}
+ }))
+}
+function issues(records){
+ const previous=records.filter(t=>t.n>1)
+ const repeated=previous.filter(t=>normal(t.q)===normal(t.B.q))
+ const nums=records.filter(t=>isNum(t.B.q)||t.B.label==='统计口径')
+ const miss=nums.filter(t=>!(/「[^」]*\d/.test(t.B.q)))
+ return {eligible:previous.length,repeated:repeated.map(t=>t.id),numeric:nums.length,missing:miss.map(t=>t.id)}
+}
+function checks(){
+ const c={role:'AI 产品经理实习生',resume:'负责「服务助手」模型评测。',jd:'设计模型评测标准。'}
+ return [
+ ['我不确定最后测试了多少条。','事实核对'],
+ ['我们一起完成了需求评审。','个人贡献'],
+ ['我对不确定措辞做了标注。','口径界定'],
+ ['我不确定当时如何定义不确定表述。','事实核对'],
+ ['我看过系统日志，抽样复核了60条。','统计口径'],
+ ['我们收集了20条反馈。','个人贡献'],
+ ['我负责指标设计，抽取了13条。','事实核对','我抽取了21条。'],
+ ['这句话的语气不确定，评审标准需要再细化。','口径界定']
+ ].map(([a,want,prior])=>{
+ const history=prior?[{q:'你抽取了多少条？',a:prior}]:[]
+ const rows=[...history,{q:'你具体做了什么？',a,d:diagnose(c,history,a)}]
+ const actual=suggest(c,rows,15).label
+ return {a,prior,want,actual,pass:want===actual}
+ })
+}
+
+const inputs=[{"role":"AI 产品经理实习生","resume":"负责「会议纪要助手」的模型评测，整理摘要与发言记录不一致的案例，提出原文回链方案。","jd":"负责 AI 会议助手的需求分析、模型评测、产品策略设计，协同研发验证摘要可信度。","local":[{"q":"简历中提到「会议纪要助手」。请讲一个具体问题，你是如何发现它的？","a":"我逐条核对纪要和会议录音，发现有一条把“周五也许能交付”写成“周五一定交付”。我负责分析这类承诺被放大的错误。"},{"q":"你刚才提到「我逐条核对纪要和会议录音」。能举一个具体例子，说明你依据什么做出判断吗？","a":"我把任务、负责人、时间和确定程度拆开标注。时间相同但把可能改成确定，也单独记为错误。"},{"q":"针对「会议纪要助手」，你如何判断方案有效？请说明一个指标和对照方式。","a":"我只做了离线评审，没有上线数据。可以用同一批录音盲评两个版本，比较被错误写成承诺的条数占所有不确定表述的比例。"},{"q":"先放下不确定的部分。能回忆一个你亲手完成的步骤，或一份可以回查的交付物吗？","a":"我的职责是给出评测标准和原文回链原型，研发负责实现。时间有限，我会先处理可能导致错误派单的承诺，再调整摘要文风。"},{"q":"把这段经验用在「AI 产品经理实习生」上，围绕“用户洞察”，你入职第一周会验证哪个假设？","a":"如果再做一次，我会增加口语反讽和中途改期的样本，安排两位评审独立判断。遇到分歧先回听录音，再修订标注规则。"}]},{"role":"用户研究实习生","resume":"参与「校园借书」的用户访谈与可用性测试，负责招募和整理预约失败的访谈记录。","jd":"负责用户访谈与可用性测试，识别招募偏差，提炼洞察，推动设计决策。","local":[{"q":"简历中提到「校园借书」。请讲一个具体问题，你是如何发现它的？","a":"我观察到有同学点了预约，却在取书页面退出。我约了8人访谈，发现有人把取书截止时间当成了预约开放时间。"},{"q":"你提到「我观察到有同学点了预约」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我更正一下，8人是发出邀请的人数，实际只访谈了5人，而且都是活跃借书用户。我让他们边操作边解释时间标签的含义。"},{"q":"你提到「8人是发出邀请的人数」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我不能据此推断全部用户的想法。下一轮会补招第一次借书和放弃预约的人，用任务完成情况和访谈原话交叉验证。"},{"q":"如果研发资源只够做一个改动，你会优先改什么？会放弃什么？","a":"我负责访谈和归纳，设计师负责页面。我建议把取书时间改成明确的“请在周五前取书”，保留原版作对照。"},{"q":"把这段经验用在「用户研究实习生」上，围绕“用户洞察”，你入职第一周会验证哪个假设？","a":"我会让两组新用户分别使用一种文案，观察能否准确说出最后取书时间。样本不足时只报告具体误读，不宣称转化已经改善。"}]},{"role":"数据产品实习生","resume":"负责「活动报名看板」的指标口径和埋点验收，使用 Excel 核对报名事件和业务订单。","jd":"负责报名漏斗指标定义、埋点设计、数据质量验证与看板需求，和分析师协作定位异常。","local":[{"q":"简历中提到「活动报名看板」。请讲一个具体问题，你是如何发现它的？","a":"我核对报名页时发现同一天有120次成功事件，但只有90个成功订单。刷新成功页可能重复上报，所以我先查了订单号。"},{"q":"你提到「我核对报名页时发现同一天有120次成功事件」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我用 Excel 按订单号去重，并统一时区和时间窗口。120次是事件量，90个是订单量，不能直接当作90名用户。"},{"q":"你提到「我用 Excel 按订单号去重」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我没有用户级明细，还不能计算用户转化率。计划用同一天成功报名的去重用户数除以进入报名页的去重用户数，并限定同一批访客。"},{"q":"如果研发资源只够做一个改动，你会优先改什么？会放弃什么？","a":"我只负责指标定义和验收，SQL 由分析师写。为了先恢复看板可信度，我建议先标记受影响的日期，再补历史数据。"},{"q":"把这段经验用在「数据产品实习生」上，围绕“用户洞察”，你入职第一周会验证哪个假设？","a":"下次会增加刷新、重试和一人多单的验收样例，用订单表逐笔对账。确认一致后再恢复看板，不能把数字回落解释成业务下滑。"}]}];
+const $=id=>document.getElementById(id), html=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let tab=0,flags=31,selected=8,records=[{"id":"C02","time":null,"flags":31,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文 + 已核对订单号时追问验证方法","proposal":"你会怎样用订单号验证，刷新成功页是否导致了重复上报？","question":"你会怎样用订单号验证，刷新成功页是否导致了重复上报？","decision":"直接采用","original":"你提到「我核对报名页时发现同一天有120次成功事件」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","originalIssue":"脱离岗位","proposalIssue":null,"checks":{"eligible":9,"repeated":[],"numeric":1,"missing":[]},"source":"V1.1 截图及本人后续确认，按题目匹配默认配置，未取得浏览器导出时间","screenshot":{"savedDecision":"退回","visibleReason":"其他","adoptionBlocked":true},"confirmation":"我认可新版 B，想直接采用"}],drafts={},reasons=['请选择原因','重复追问','脱离岗位','事实有误','问题不清','已得到答案','其他']
+const badge=(s,c='')=>'<span class="pill '+c+'">'+html(s)+'</span>'
+const tally=(d)=>d.length?d.join('、'):'无'
+const names=['避免重复核数','区分术语与遗忘','按岗位选择追问','定位数字引文','已核对订单号时追问验证方法']
+const combo=n=>names.filter((_,i)=>n&(1<<i)).join(' + ')||'原规则'
+const rowTable=(header,rows)=>'<table><thead><tr>'+header.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const rev=(id)=>records.findLast(r=>r.id===id&&r.flags===flags)
+const keyOf=d=>flags+'-'+d.id
+const labelOf=d=>['纪要可信度','招募偏差','指标口径'][d.i]
+const archivedReviews=[{"time":"2026-12-26T08:43:49.643Z","id":"B03","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"这批受访者的共同特征，可能让你漏掉哪类用户的需求？","question":"这批受访者的共同特征，可能让你漏掉哪类用户的需求？","decision":"直接采用","reason":"重复追问"},{"time":"2026-12-26T08:45:37.703Z","id":"A04","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"怎样界定应纳入分母的表述，才能让两位评审按同一标准判断？","question":"怎样界定应纳入分母的表述，才能让两位评审按同一标准判断？","decision":"直接采用","reason":"脱离岗位"},{"time":"2026-12-26T08:47:04.202Z","id":"A02","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"你会如何区分原始转写错误和摘要改写带来的偏差？","question":"你会如何区分原始转写错误和摘要改写带来的偏差？","decision":"直接采用","reason":"重复追问"},{"time":"2026-12-26T08:47:31.779Z","id":"A03","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"两位标注员判断不同的时候，你会怎样裁决？","question":"两位标注员判断不同的时候，你会怎样裁决？","decision":"直接采用","reason":"其他"},{"time":"2026-12-26T08:47:59.640Z","id":"A05","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"你会如何把这个优先级写成研发能直接验收的规则？","question":"你会如何把这个优先级写成研发能直接验收的规则？","decision":"直接采用","reason":"脱离岗位"},{"time":"2026-12-26T08:48:27.735Z","id":"B02","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"你提到「我约了8人访谈」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","question":"你提到「我约了8人访谈」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","decision":"直接采用","reason":"事实有误"},{"time":"2026-12-26T08:48:44.451Z","id":"B04","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"你会如何设置筛选条件，才能招到之前没有覆盖的人？","question":"你会如何设置筛选条件，才能招到之前没有覆盖的人？","decision":"直接采用","reason":"问题不清"},{"time":"2026-12-26T08:48:57.972Z","id":"B05","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"你会观察哪个行为，判断新文案减少了误解？","question":"你会观察哪个行为，判断新文案减少了误解？","decision":"直接采用","reason":"问题不清"},{"time":"2026-12-26T08:49:34.129Z","id":"C02","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"你提到「我核对报名页时发现同一天有120次成功事件」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","question":null,"decision":"退回","reason":"已得到答案"},{"time":"2026-12-26T08:50:42.259Z","id":"C03","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"如果要从订单数推算报名用户数，还需要哪些信息？","question":"如果要从订单数推算报名用户数，还需要哪些信息？","decision":"直接采用","reason":"问题不清"},{"time":"2026-12-26T08:50:59.451Z","id":"C04","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"如果访客跨天报名，当前统计窗口会怎样影响转化率？","question":"如果访客跨天报名，当前统计窗口会怎样影响转化率？","decision":"直接采用","reason":"脱离岗位"},{"time":"2026-12-26T08:51:12.499Z","id":"C05","flags":15,"policy":"避免重复核数 + 区分术语与遗忘 + 按岗位选择追问 + 定位数字引文","proposal":"修复后，你会用哪一项独立记录验证看板数字？","question":"修复后，你会用哪一项独立记录验证看板数字？","decision":"直接采用","reason":"脱离岗位"}]
+function view(ds){
+ const prev=archivedReviews.find(t=>t.id===ds[selected].id)
+ const r=ds[selected],c=inputs[r.i],k=keyOf(r),v=rev(r.id)
+ const entries=ds.map((t,j)=>(j%4?'':'<h3>'+['A　AI 产品','B　用户研究','C　数据产品'][t.i]+'</h3>')+'<button class="'+(j===selected?'active':'')+'" data-sel="'+j+'">'+t.id+'　'+html(t.B.label)+(rev(t.id)?' ✓':'')+'</button>').join('')
+ return '<div class="split"><aside><small>选择要复核的下一题</small>'+entries+'</aside><div><section><div class="line"><h2>'+c.role+'　'+badge(r.id)+'</h2>'+badge('待核对 · '+labelOf(r))+'</div><p class="note">岗位要求　'+c.jd+'</p><details><summary>简历依据与此前问答</summary><p>'+c.resume+'</p>'+c.local.slice(0,r.n-1).map(t=>'<p><b>问　</b>'+html(t.q)+'</p><p>'+html(t.a)+'</p>').join('')+'</details><b>上一题</b><p>'+html(r.q)+'</p><blockquote>'+html(r.a)+'</blockquote><small>以上是固定的历史输入。请根据材料核对提问，不据此推断候选人胜任度。</small></section>'+
+ '<section><h2>下一题怎么问</h2><p class="note">首轮 B　'+prev.decision+' · '+(prev.decision==='退回'?'退回原因':'原题 A 反馈')+'「'+prev.reason+'」　'+(prev.proposal===r.B.q?'本次 B 问法与首轮相同':'本次 B 问法已变更')+'</p><div class="grid"><div class="compare">'+badge('A · 原规则')+'<p>'+html(r.A.q)+'</p><small>'+html(r.A.why)+'</small></div><div class="compare accent">'+badge('B · 实验策略','ok')+'<p>'+html(r.B.q)+'</p><small>'+html(r.B.why)+'</small></div></div><div class="line"><small>当前策略　'+combo(flags)+'</small><button data-tab="1">调整策略</button></div></section>'+
+ '<section><div class="line"><h2>本轮复核</h2>'+badge(v?'上次保存 · '+v.decision:'尚未保存',v&&v.decision!=='退回'?'ok':'flag')+'</div><div class="actions"><label for="aReason">原题 A 的问题（可选）</label><select id="aReason"></select></div><b>你会如何处理建议 B？</b><p>'+html(r.B.q)+'</p><div class="actions modes">'+['直接采用','改写采用','退回'].map((x,i)=>'<label><input type="radio" name="action" value="'+x+'" id="mode'+i+'"> '+x+'</label>').join('')+'</div><div id="editPanel" hidden><label for="question">改写后的问法</label><textarea id="question"></textarea></div><div class="actions" id="reasonPanel" hidden><label for="reason" id="reasonLabel">原因</label><select id="reason"></select></div><div class="actions"><button class="blue" id="save">保存决定</button><span id="msg" role="status"></span></div><div class="line"><small>本配置已复核本配置已复核 '+ds.filter(t=>rev(t.id)).length+' / 12</small><button data-sel="'+((selected+1)%12)+'">下一条 →</button></div></section></div></div>'
+}
+function exp(ds){
+ const base=issues(replay(inputs,0)),b=issues(ds),reviews=ds.map(d=>rev(d.id)).filter(Boolean)
+ const tile=(t,n,p)=>'<div class="stat"><small>'+t+'</small><b>'+n+'</b><small>'+p+'</small></div>'
+ const counts=t=>reviews.filter(r=>r.decision===t).length
+ const compare=[0,1,2,4,8,15,16,31].map(n=>{let m=issues(replay(inputs,n));return [combo(n),m.repeated.length+' / '+m.eligible,m.missing.length+' / '+m.numeric,m.repeated.length?tally(m.repeated):'—']})
+ return '<section><h2>逐个开关策略，看哪一项改变了结果</h2><div class="actions">'+names.map((t,i)=>'<label><input type="checkbox" data-flag="'+i+'" '+(flags&(1<<i)?'checked':'')+'> '+t+'</label>').join('')+'</div><p class="note">用每个决策点之前的同一份对话作为输入，只替换下一题。此前的候选人回答不会随策略改变。下方数据即时重新计算。</p></section>'+
+ '<div class="stats">'+tile('相邻模板重复',b.repeated.length+' / '+b.eligible,'原规则 '+base.repeated.length+' / '+base.eligible)+tile('核数引文缺数字',b.missing.length+' / '+b.numeric,'原规则 '+base.missing.length+' / '+base.numeric)+tile('人工复核',reviews.length+' / 12','直接采用 '+counts('直接采用')+' · 改写 '+counts('改写采用')+' · 退回 '+counts('退回'))+'</div>'+
+ '<section><h2>逐项对照</h2>'+rowTable(['策略配置','相邻重复','引文缺数字','重复位置'],compare)+'<p class="note">每场第 2 至 5 题有三个相邻追问对，三场共 9 对。剔除引用和标点后与上一题相同记为模板重复。核数题只检查引文是否含数字，切换策略会改变核数题总数。</p><p class="callout">这些指标检查问法和格式。换个句式也可能还在问同一件事。是否值得问，需要独立的面试官复核。</p></section>'+
+ '<section><h2>逐条查看当前对照</h2>'+rowTable(['编号','原问题','实验问题'],ds.map((t,j)=>['<button data-sel="'+j+'">'+t.id+'</button>',html(t.A.q),html(t.B.q)]))+'</section>'
+}
+function notes(){
+ const tests=checks()
+ return '<section><h2>问题与处理方式</h2>'+rowTable(['问题','原因与处理','复测入口'],[
+ ['C02 已说明先查什么','数量触发核数模板。数据岗回答同时包含刷新重复上报的猜测和已查订单号的动作时，尝试追问验证方法。','在策略实验中切换第 5 项，查看 C02。此规则只覆盖部分措辞。'],['数字来源被连问两次','只比较整句话，相同模板换了引文就绕过去。先比较上次追问意图，再改问样本或指标边界。','<button data-sel="5">B03</button>'],
+ ['抽错了引文','原规则取第一段较长的短句，可能没有数字。改取含数量和单位的原句。','<button data-sel="4">B02</button>'],
+ ['把术语当成记不清','“不确定表述”描述的是评测对象。先去掉特定术语，再检查是否仍有遗忘信号。未覆盖的说法仍会误判。','<button data-sel="2">A04</button>']])+'</section>'+
+ '<section><h2>规则边界检查　'+tests.filter(x=>x.pass).length+' / '+tests.length+'</h2><p class="note">固定运行四项全开策略。以下是人为设计的开发样例，预期标签可讨论。保留失败项有助于确定下一次改动。</p>'+rowTable(['输入','预期','实测'],tests.map(x=>[(x.prior?'<small>上一轮　'+x.prior+'</small><br>':'')+x.a,x.want,badge(x.actual,x.pass?'ok':'flag')]))+'</section>'+
+ '<section><h2>接下来怎样验收</h2><ol><li>找两位有面试经历的人，分别回忆最近一场面试有没有漏问、重复问，记录实际工作流程。若主要痛点是面试后整理材料，则重新比较需求优先级。</li><li>提前冻结新样本，覆盖三个岗位、数字更正、多人协作、术语、信息缺失和应当继续核实的矛盾。旧版和新版采用相同历史，随机打乱问题并隐藏来源。当前工作台展示来源，只适合调试。<a href="OfferPilot-Blind-Review.html">首轮匿名评审页</a>仅含旧策略。</li><li>独立评审问题是否基于原话、贴合岗位、带来新增信息、一次只问一个重点。保留分歧，复核后再统计。用两种问法做真实角色扮演，检查能否获得新的可核实信息。</li><li>记录首次可用问题耗时、直接采用、改写、退回、跳过和请求超时。若再接入模型，固定接口与参数，分别验证策略、模型、接口和人工操作。</li></ol><p class="callout">英文演示　I tested whether an interviewer could ask a more useful follow-up after a candidate corrected the sample size. The replay checks repeated wording. Interviewer usefulness still needs a blind review.</p></section>'
+}
+function render(){
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',+x.dataset.tab===tab))
+ const ds=replay(inputs,flags)
+ $('content').innerHTML=[view,exp,notes][tab](ds)
+ if(tab!==0)return
+ const t=ds[selected],k=keyOf(t)
+
+ const prior=rev(t.id)
+ const d=drafts[k]??={action:prior?.decision||'',a:prior?.originalIssue||'',q:prior?.question||t.B.q,why:{[prior?.decision]:prior?.proposalIssue||''},dirty:false}
+ function options(el,first){
+  el.replaceChildren(new Option(first,''),...reasons.slice(1).map(x=>new Option(x,x)))
+ }
+ options($('aReason'),'不标记')
+ options($('reason'),'请选择原因')
+ $('aReason').value=d.a
+ $('question').value=d.q
+ function message(text,wait=false){$('msg').dataset.state=wait?'wait':'ok';$('msg').textContent=text}
+ function show(){
+  $('editPanel').hidden=d.action!=='改写采用'
+  $('reasonPanel').hidden=!['退回','改写采用'].includes(d.action)
+  $('reasonLabel').textContent=d.action==='退回'?'退回 B 的原因':'改写 B 的原因'
+  $('reason').value=d.why[d.action]||''
+  $('save').textContent=d.action?'保存「'+d.action+'」':'保存决定'
+  $('save').disabled=!d.action
+  if(d.dirty)message('尚未保存。'+(prior?'当前记录仍为「'+prior.decision+'」。':''),true)
+  else if(prior?.source)message('已按本人确认更正。原截图显示退回，点击采用时被旧表单拦截。')
+  else message(prior?'本页已保存，关闭前请导出。':'请先选一个决定。')
+ }
+ function dirty(){d.dirty=true;$('output').hidden=true;show()}
+ document.querySelectorAll('input[name="action"]').forEach(x=>{
+   x.checked=x.value===d.action
+   x.onchange=()=>{d.action=x.value;dirty()}
+ })
+ $('aReason').onchange=()=>{d.a=$('aReason').value;dirty()}
+ $('reason').onchange=()=>{d.why[d.action]=$('reason').value;dirty()}
+ $('question').oninput=()=>{d.q=$('question').value;dirty()}
+ show()
+ $('save').onclick=()=>{
+  const decision=d.action,question=decision==='退回'?null:decision==='直接采用'?t.B.q:d.q.trim()
+  const proposalIssue=decision==='直接采用'?null:d.why[decision]
+  if(decision==='改写采用'&&(!question||question===t.B.q)){message('请先改写问题，或选择直接采用。尚未保存。',true);return}
+  if(decision!=='直接采用'&&!proposalIssue){message('请选择原因。尚未保存。',true);return}
+  records.push({time:new Date().toISOString(),id:t.id,flags,policy:combo(flags),proposal:t.B.q,question,decision,original:t.A.q,originalIssue:d.a||null,proposalIssue,checks:issues(ds)})
+  delete drafts[k];$('output').hidden=true
+  render();$('msg').textContent='已保存「'+decision+'」。关闭或刷新前请导出。'
+ }
+
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ if(b.hasAttribute('data-tab'))tab=+b.dataset.tab
+ else if(b.hasAttribute('data-sel')){selected=+b.dataset.sel;tab=0}
+ else return
+ render();window.scrollTo(0,0)
+})
+document.addEventListener('change',e=>{if(e.target.hasAttribute('data-flag')){flags^=1<<Number(e.target.dataset.flag);render()}})
+$('export').onclick=()=>{
+ $('output').hidden=false
+ $('json').value=JSON.stringify({mode:'离线复核记录，非真实招聘数据',version:'1.2',currentFlags:flags,currentChecks:issues(replay(inputs,flags)),records,latest:records.filter((r,i)=>records.findLastIndex(t=>t.id===r.id&&t.flags===r.flags)===i)},null,2)
+ $('json').select();$('output').scrollIntoView({block:'center'})
+}
+$('done').onclick=()=>{$('output').hidden=true}
+render()
+</script></html>
+

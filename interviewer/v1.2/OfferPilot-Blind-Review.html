@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>下一题怎么问 · 匿名比较</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5fa;color:#162a40;font:16px/1.7 system-ui,"Microsoft Yahei",sans-serif;margin:0}main{width:min(970px,94%);margin:24px auto}header,section,article{border-radius:15px;background:#fff;padding:19px 23px;border:1px solid #dce5f0;margin-bottom:15px}header{background:#102943;color:white}header small{color:#c6d5f4}h1,h2,p{margin:0 0 10px}h1{font-size:23px}h2{font-size:18px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}small{font-size:14px;color:#546882}progress{width:100%;accent-color:#448cfa;height:8px}b,summary{color:#2256a8}summary,label{cursor:pointer}textarea,button,select{font:inherit;background:white;border-radius:9px;border:1px solid #bfcfde;color:inherit;padding:8px 12px}button{font-size:14px;cursor:pointer}button.blue{color:#fff;background:#1856bf;border-color:transparent}button:disabled{opacity:.5}textarea{width:100%;resize:vertical;margin:10px 0}label{display:block;font-size:15px;margin-top:8px}input{accent-color:#205aca}div.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.task{padding:13px;border-radius:8px;background:#edf4ff}details{margin:8px 0}strong{color:#9a4f17}#err{color:#993400}article p{min-height:88px}mark{background:#e2edff;color:#2356ae;border-radius:5px;padding:1px 7px}li{margin-bottom:5px}
+@media(max-width:650px){div.cols{display:block}article p{min-height:0}header,section,article{padding:14px}}
+</style><main>
+<header><div class="row"><h1>下一题怎么问？</h1><span id="count"></span></div><progress id="bar" value="0" max="12"></progress><small>模拟业务一面 · 请判断追问质量，不评价候选人。题目顺序和左右位置均随机。</small></header>
+<div id="panel"></div><small>样例全部虚构。评审结果只存在当前页面，刷新会清空。完成后可导出，不需要登录。</small>
+<script>
+const data=[{"id":"A02","role":"AI 产品经理实习生","job":"负责 AI 会议助手的需求分析、模型评测、产品策略设计，协同研发验证摘要可信度。","resume":"负责「会议纪要助手」的模型评测，整理摘要与发言记录不一致的案例，提出原文回链方案。","prior":[{"q":"简历中提到「会议纪要助手」。请讲一个具体问题，你是如何发现它的？","a":"我逐条核对纪要和会议录音，发现有一条把“周五也许能交付”写成“周五一定交付”。我负责分析这类承诺被放大的错误。"}],"questions":["你刚才提到「我逐条核对纪要和会议录音」。能举一个具体例子，说明你依据什么做出判断吗？","你会如何区分原始转写错误和摘要改写带来的偏差？"]},{"id":"A03","role":"AI 产品经理实习生","job":"负责 AI 会议助手的需求分析、模型评测、产品策略设计，协同研发验证摘要可信度。","resume":"负责「会议纪要助手」的模型评测，整理摘要与发言记录不一致的案例，提出原文回链方案。","prior":[{"q":"简历中提到「会议纪要助手」。请讲一个具体问题，你是如何发现它的？","a":"我逐条核对纪要和会议录音，发现有一条把“周五也许能交付”写成“周五一定交付”。我负责分析这类承诺被放大的错误。"},{"q":"你刚才提到「我逐条核对纪要和会议录音」。能举一个具体例子，说明你依据什么做出判断吗？","a":"我把任务、负责人、时间和确定程度拆开标注。时间相同但把可能改成确定，也单独记为错误。"}],"questions":["针对「会议纪要助手」，你如何判断方案有效？请说明一个指标和对照方式。","两位标注员判断不同的时候，你会怎样裁决？"]},{"id":"A04","role":"AI 产品经理实习生","job":"负责 AI 会议助手的需求分析、模型评测、产品策略设计，协同研发验证摘要可信度。","resume":"负责「会议纪要助手」的模型评测，整理摘要与发言记录不一致的案例，提出原文回链方案。","prior":[{"q":"简历中提到「会议纪要助手」。请讲一个具体问题，你是如何发现它的？","a":"我逐条核对纪要和会议录音，发现有一条把“周五也许能交付”写成“周五一定交付”。我负责分析这类承诺被放大的错误。"},{"q":"你刚才提到「我逐条核对纪要和会议录音」。能举一个具体例子，说明你依据什么做出判断吗？","a":"我把任务、负责人、时间和确定程度拆开标注。时间相同但把可能改成确定，也单独记为错误。"},{"q":"针对「会议纪要助手」，你如何判断方案有效？请说明一个指标和对照方式。","a":"我只做了离线评审，没有上线数据。可以用同一批录音盲评两个版本，比较被错误写成承诺的条数占所有不确定表述的比例。"}],"questions":["先放下不确定的部分。能回忆一个你亲手完成的步骤，或一份可以回查的交付物吗？","怎样界定应纳入分母的表述，才能让两位评审按同一标准判断？"]},{"id":"A05","role":"AI 产品经理实习生","job":"负责 AI 会议助手的需求分析、模型评测、产品策略设计，协同研发验证摘要可信度。","resume":"负责「会议纪要助手」的模型评测，整理摘要与发言记录不一致的案例，提出原文回链方案。","prior":[{"q":"简历中提到「会议纪要助手」。请讲一个具体问题，你是如何发现它的？","a":"我逐条核对纪要和会议录音，发现有一条把“周五也许能交付”写成“周五一定交付”。我负责分析这类承诺被放大的错误。"},{"q":"你刚才提到「我逐条核对纪要和会议录音」。能举一个具体例子，说明你依据什么做出判断吗？","a":"我把任务、负责人、时间和确定程度拆开标注。时间相同但把可能改成确定，也单独记为错误。"},{"q":"针对「会议纪要助手」，你如何判断方案有效？请说明一个指标和对照方式。","a":"我只做了离线评审，没有上线数据。可以用同一批录音盲评两个版本，比较被错误写成承诺的条数占所有不确定表述的比例。"},{"q":"先放下不确定的部分。能回忆一个你亲手完成的步骤，或一份可以回查的交付物吗？","a":"我的职责是给出评测标准和原文回链原型，研发负责实现。时间有限，我会先处理可能导致错误派单的承诺，再调整摘要文风。"}],"questions":["把这段经验用在「AI 产品经理实习生」上，围绕“用户洞察”，你入职第一周会验证哪个假设？","你会如何把这个优先级写成研发能直接验收的规则？"]},{"id":"B02","role":"用户研究实习生","job":"负责用户访谈与可用性测试，识别招募偏差，提炼洞察，推动设计决策。","resume":"参与「校园借书」的用户访谈与可用性测试，负责招募和整理预约失败的访谈记录。","prior":[{"q":"简历中提到「校园借书」。请讲一个具体问题，你是如何发现它的？","a":"我观察到有同学点了预约，却在取书页面退出。我约了8人访谈，发现有人把取书截止时间当成了预约开放时间。"}],"questions":["你提到「我观察到有同学点了预约」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","你提到「我约了8人访谈」。这个数字是怎样得到的？如果重新统计，你会先核对什么？"]},{"id":"B03","role":"用户研究实习生","job":"负责用户访谈与可用性测试，识别招募偏差，提炼洞察，推动设计决策。","resume":"参与「校园借书」的用户访谈与可用性测试，负责招募和整理预约失败的访谈记录。","prior":[{"q":"简历中提到「校园借书」。请讲一个具体问题，你是如何发现它的？","a":"我观察到有同学点了预约，却在取书页面退出。我约了8人访谈，发现有人把取书截止时间当成了预约开放时间。"},{"q":"你提到「我观察到有同学点了预约」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我更正一下，8人是发出邀请的人数，实际只访谈了5人，而且都是活跃借书用户。我让他们边操作边解释时间标签的含义。"}],"questions":["你提到「8人是发出邀请的人数」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","这批受访者的共同特征，可能让你漏掉哪类用户的需求？"]},{"id":"B04","role":"用户研究实习生","job":"负责用户访谈与可用性测试，识别招募偏差，提炼洞察，推动设计决策。","resume":"参与「校园借书」的用户访谈与可用性测试，负责招募和整理预约失败的访谈记录。","prior":[{"q":"简历中提到「校园借书」。请讲一个具体问题，你是如何发现它的？","a":"我观察到有同学点了预约，却在取书页面退出。我约了8人访谈，发现有人把取书截止时间当成了预约开放时间。"},{"q":"你提到「我观察到有同学点了预约」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我更正一下，8人是发出邀请的人数，实际只访谈了5人，而且都是活跃借书用户。我让他们边操作边解释时间标签的含义。"},{"q":"你提到「8人是发出邀请的人数」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我不能据此推断全部用户的想法。下一轮会补招第一次借书和放弃预约的人，用任务完成情况和访谈原话交叉验证。"}],"questions":["如果研发资源只够做一个改动，你会优先改什么？会放弃什么？","你会如何设置筛选条件，才能招到之前没有覆盖的人？"]},{"id":"B05","role":"用户研究实习生","job":"负责用户访谈与可用性测试，识别招募偏差，提炼洞察，推动设计决策。","resume":"参与「校园借书」的用户访谈与可用性测试，负责招募和整理预约失败的访谈记录。","prior":[{"q":"简历中提到「校园借书」。请讲一个具体问题，你是如何发现它的？","a":"我观察到有同学点了预约，却在取书页面退出。我约了8人访谈，发现有人把取书截止时间当成了预约开放时间。"},{"q":"你提到「我观察到有同学点了预约」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我更正一下，8人是发出邀请的人数，实际只访谈了5人，而且都是活跃借书用户。我让他们边操作边解释时间标签的含义。"},{"q":"你提到「8人是发出邀请的人数」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我不能据此推断全部用户的想法。下一轮会补招第一次借书和放弃预约的人，用任务完成情况和访谈原话交叉验证。"},{"q":"如果研发资源只够做一个改动，你会优先改什么？会放弃什么？","a":"我负责访谈和归纳，设计师负责页面。我建议把取书时间改成明确的“请在周五前取书”，保留原版作对照。"}],"questions":["把这段经验用在「用户研究实习生」上，围绕“用户洞察”，你入职第一周会验证哪个假设？","你会观察哪个行为，判断新文案减少了误解？"]},{"id":"C02","role":"数据产品实习生","job":"负责报名漏斗指标定义、埋点设计、数据质量验证与看板需求，和分析师协作定位异常。","resume":"负责「活动报名看板」的指标口径和埋点验收，使用 Excel 核对报名事件和业务订单。","prior":[{"q":"简历中提到「活动报名看板」。请讲一个具体问题，你是如何发现它的？","a":"我核对报名页时发现同一天有120次成功事件，但只有90个成功订单。刷新成功页可能重复上报，所以我先查了订单号。"}],"questions":["你提到「我核对报名页时发现同一天有120次成功事件」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","你提到「我核对报名页时发现同一天有120次成功事件」。这个数字是怎样得到的？如果重新统计，你会先核对什么？"]},{"id":"C03","role":"数据产品实习生","job":"负责报名漏斗指标定义、埋点设计、数据质量验证与看板需求，和分析师协作定位异常。","resume":"负责「活动报名看板」的指标口径和埋点验收，使用 Excel 核对报名事件和业务订单。","prior":[{"q":"简历中提到「活动报名看板」。请讲一个具体问题，你是如何发现它的？","a":"我核对报名页时发现同一天有120次成功事件，但只有90个成功订单。刷新成功页可能重复上报，所以我先查了订单号。"},{"q":"你提到「我核对报名页时发现同一天有120次成功事件」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我用 Excel 按订单号去重，并统一时区和时间窗口。120次是事件量，90个是订单量，不能直接当作90名用户。"}],"questions":["你提到「我用 Excel 按订单号去重」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","如果要从订单数推算报名用户数，还需要哪些信息？"]},{"id":"C04","role":"数据产品实习生","job":"负责报名漏斗指标定义、埋点设计、数据质量验证与看板需求，和分析师协作定位异常。","resume":"负责「活动报名看板」的指标口径和埋点验收，使用 Excel 核对报名事件和业务订单。","prior":[{"q":"简历中提到「活动报名看板」。请讲一个具体问题，你是如何发现它的？","a":"我核对报名页时发现同一天有120次成功事件，但只有90个成功订单。刷新成功页可能重复上报，所以我先查了订单号。"},{"q":"你提到「我核对报名页时发现同一天有120次成功事件」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我用 Excel 按订单号去重，并统一时区和时间窗口。120次是事件量，90个是订单量，不能直接当作90名用户。"},{"q":"你提到「我用 Excel 按订单号去重」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我没有用户级明细，还不能计算用户转化率。计划用同一天成功报名的去重用户数除以进入报名页的去重用户数，并限定同一批访客。"}],"questions":["如果研发资源只够做一个改动，你会优先改什么？会放弃什么？","如果访客跨天报名，当前统计窗口会怎样影响转化率？"]},{"id":"C05","role":"数据产品实习生","job":"负责报名漏斗指标定义、埋点设计、数据质量验证与看板需求，和分析师协作定位异常。","resume":"负责「活动报名看板」的指标口径和埋点验收，使用 Excel 核对报名事件和业务订单。","prior":[{"q":"简历中提到「活动报名看板」。请讲一个具体问题，你是如何发现它的？","a":"我核对报名页时发现同一天有120次成功事件，但只有90个成功订单。刷新成功页可能重复上报，所以我先查了订单号。"},{"q":"你提到「我核对报名页时发现同一天有120次成功事件」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我用 Excel 按订单号去重，并统一时区和时间窗口。120次是事件量，90个是订单量，不能直接当作90名用户。"},{"q":"你提到「我用 Excel 按订单号去重」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我没有用户级明细，还不能计算用户转化率。计划用同一天成功报名的去重用户数除以进入报名页的去重用户数，并限定同一批访客。"},{"q":"如果研发资源只够做一个改动，你会优先改什么？会放弃什么？","a":"我只负责指标定义和验收，SQL 由分析师写。为了先恢复看板可信度，我建议先标记受影响的日期，再补历史数据。"}],"questions":["把这段经验用在「数据产品实习生」上，围绕“用户洞察”，你入职第一周会验证哪个假设？","修复后，你会用哪一项独立记录验证看板数字？"]}]
+const $=id=>document.getElementById(id),answers={},rubric=['不歪曲已知事实','与岗位要求相关','能补充尚未获得的信息','一次聚焦一个明确的问题']
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+const sides=shuffle(data.map((_,i)=>i%2))
+shuffle(data)
+let k=0
+const options=['请选择更值得采用的追问','左题（问题一）','右题（问题二）','两题都可用','两题都不合适']
+const complete=a=>!!a?.choice&&(a.choice!==4||!!a.note.trim())
+function progress(){
+ const n=Object.values(answers).filter(complete).length
+ $('bar').value=n;$('count').textContent='已评 '+n+' / '+data.length
+}
+function render(){
+ const d=data[k],t=d.prior.at(-1)
+ const a=answers[d.id]??={id:d.id,side:sides[k],marks:[[],[]],choice:0,note:''}
+ $('panel').innerHTML='<section><h2><mark>'+(k+1)+' / 12</mark>　'+d.role+'</h2><small>岗位　'+d.job+'</small><details><summary>查看简历与前文</summary><p>'+d.resume+'</p>'+d.prior.slice(0,-1).map(x=>'<b>'+x.q+'</b><p>'+x.a+'</p>').join('')+'</details><b>刚才的提问</b><p>'+t.q+'</p><div class="task">'+t.a+'</div></section><div class="cols">'+
+ [0,1].map(i=>'<article><h2>问题'+['一','二'][i]+'</h2><p>'+d.questions[a.side^i]+'</p><small>只勾选符合的条件</small>'+rubric.map((r,j)=>'<label><input type="checkbox" data-i="'+i+'" data-j="'+j+'" '+(a.marks[i].includes(j)?'checked':'')+'> '+r+'</label>').join('')+'</article>').join('')+'</div>'+
+ '<section><select id="choice" aria-label="偏好">'+options.map((x,j)=>'<option value="'+j+'" '+(a.choice===j?'selected':'')+'>'+x+'</option>').join('')+'</select><textarea id="note" rows="2" placeholder="请说明理由。两题都不合适时，请指出具体问题。"></textarea><div id="err" role="status"></div><div class="row"><button id="back" '+(!k?'disabled':'')+'>上一题</button><button class="blue" id="next">'+(k===11?'完成评审并揭晓来源':'记录并继续 →')+'</button></div></section>'
+ $('note').value=a.note
+ $('panel').onchange=e=>{
+ const b=e.target
+ if(b.hasAttribute('data-i')){
+ const m=a.marks[b.dataset.i],j=+b.dataset.j
+ if(b.checked)m.push(j);else m.splice(m.indexOf(j),1)
+ }
+ if(b.id==='choice')a.choice=+b.value
+ progress()
+ }
+ $('note').oninput=()=>{a.note=$('note').value;progress()}
+ $('back').onclick=()=>{if(k>0){k--;render()}}
+ $('next').onclick=()=>{
+ if(!complete(a)){$('err').textContent='请先选择偏好。两题都不合适时请写明原因。';return}
+ if(k<11){k++;render();return}
+ const miss=data.findIndex(x=>!complete(answers[x.id]))
+ if(miss>=0){k=miss;render();return}
+ finish()
+ }
+ progress();window.scrollTo(0,0)
+}
+function finish(){
+ const labels=['原规则','实验策略']
+ const rows=Object.values(answers).map(a=>({id:a.id,first:labels[a.side],preference:a.choice<3?labels[a.side^(a.choice-1)]:options[a.choice],criteria:Object.fromEntries(labels.map((l,n)=>[l,a.marks[a.side^n].map(j=>rubric[j])])),note:a.note}))
+ const counts=Object.fromEntries([...labels,...options.slice(3)].map(l=>[l,rows.filter(t=>t.preference===l).length]))
+ $('panel').innerHTML='<section><h2>本次评审结果</h2><p>原规则来自 OfferPilot v2.1.2 本地模式。实验策略增加了证据定位、重复核数检查、岗位分支和术语处理。</p><ul>'+Object.keys(counts).map(l=>'<li>'+l+'　<b>'+counts[l]+' / 12</b></li>').join('')+'</ul><p>只代表本次评审对这批开发样例的偏好。请保留平局和两题均不合适的记录。</p><button class="blue" id="copy">选中评审记录，按 Ctrl+C 保存</button><textarea readonly id="result" rows="8"></textarea></section>'
+ $('result').value=JSON.stringify({counts,rows},null,2)
+ $('copy').onclick=()=>$('result').select()
+ progress();window.scrollTo(0,0)
+}
+render()
+</script></html>

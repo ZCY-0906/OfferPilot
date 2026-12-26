@@ -4,6 +4,8 @@
 
 ## 面试官工作台 · 追问策略实验
 
+[第二轮盲评与失败案例 · OP60-02](interviewer/evaluations/OP60-02/README.md)　同一批 60 条模拟对话中，三家模型对追问的直接采用意愿从 63.3% 提升至 91.1%。五项预设目标达到四项，岗位相关性为 96.7%，低于 97% 目标。数据仅反映离线模型评审。
+
 [下载 1.3 单文件工作台](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/interviewer-v1.3.0/interviewer/v1.3/index.html) · [阅读新版复测说明](interviewer/v1.3/README.md) · [查看 1.2 评测数据与失败案例](interviewer/v1.2/README.md)
 
 保存 HTML 后用浏览器打开，筛选「旧版一致退回」可对照三道问题。工作台使用模拟材料评估追问，不给候选人评分。面试官端与下方求职练习端分别保留版本。根目录最新版练习页也接入了场景规则，适用于本地业务面追问，不改变外部模型接口。

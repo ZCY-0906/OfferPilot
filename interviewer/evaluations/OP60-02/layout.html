@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>OfferPilot · 第二轮盲评</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#183444;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1020px;margin:auto;padding:22px 14px 60px}header,article,section,details{border-radius:15px;border:1px solid #dae5e7;padding:22px;background:white;margin:0 0 15px}header{background:#103248;color:white}header small{color:#a7e3d4}h1,h2,h3,p{margin:0 0 9px}h1{font-size:27px}h2{font-size:19px}h3{font-size:16px}small,.note{color:#546d79;font-size:14px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tiles b{display:block;font-size:30px;letter-spacing:-1px}.pass,.tiles b{color:#006858}.warn{color:#a94513}.scroll{overflow:auto;margin:10px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:9px 12px;border-bottom:1px solid #e1e8eb}th{background:#f0f5f7;color:#375568}details{padding:13px 15px}summary{font-weight:600;color:#125472;cursor:pointer}details p{margin:10px 0}select{border-radius:8px;padding:8px;font:inherit;color:inherit;border:1px solid #acd5cb}blockquote{margin:10px 0;padding:12px 15px;background:#ebf7f5;border-left:3px solid #398e7e}#cases{margin-top:15px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}a{color:#125472}@media(max-width:650px){article,section,header{padding:14px}.tiles{display:block}.tiles b{font-size:23px}h1{font-size:21px}td,th{padding:6px;font-size:13px}}</style>
+<main><header><small>OFFERPILOT　 /　 02　 /　 2026.12.26</small>
+<h1>第二轮盲评　V1.2 与 V1.3</h1>
+<p>60 条新模拟对话 · 三家模型各评一遍 · 29 条追问有变化</p></header>
+<div class="tiles"><article>新版直接采用意愿<b>91.1%</b><small>164 / 180，旧版 114 / 180</small></article><article>不同问法中选新版<b>70 / 87</b><small>旧版 5 票，平局 12 票</small></article><article>新版岗位相关性<b>96.7%</b><small>低于 97% 目标，差 1 票</small></article></div>
+<section><h2>01　五项验收目标中，四项达标</h2>
+<p>在同一批新题上，模型直接采用意愿上升 27.8 个百分点。三位评审对 29 条不同问法中的 27 条多数选择新版，其中 14 条一致选择新版。S28 与 S37 各有一票支持旧版、一票支持新版、一票平局。</p>
+<!--totals-->
+<p class="note">每版 180 次判断。31 条相同问法只评一次，两版共享结果。前三项仅统计「是」，分母含「存疑」。后面三项互斥。按未舍入数值计算目标与变化。</p>
+<details><summary>只看两版问法不同的 29 道题</summary><!--changed--><p>87 次成对比较，未排除平局。两版均退回 0 票。</p></details></section>
+<section><h2>02　分模型与题组检查</h2><!--models--><p>ChatGPT 在 29 次比较中全部选新版。Gemini 给出 12 次平局。DeepSeek 有 5 次选择旧版。模型在本批次的评分尺度有差异，每个模型仅跑一轮。</p><!--groups--><p class="note">常规题每组 15 题，专项题每组 5 题，六组互不重叠。前三列按全部题统计，偏好只计不同问法。</p></section>
+<section><h2>03　值得优先复核的地方</h2>
+<h3>1　已经验证过的原因仍被重复询问</h3><p>S51 里候选人已确认金额错误来自录音识别并完成修复，两版仍重复询问如何区分转写和摘要错误。建议改问「修复后，你会选哪些金额样例做回归测试？」</p>
+<h3>2　通用问法掩盖了具体业务问题</h3><p>11 条新版追问都用了「你会拿出哪条原始记录来支持刚才的判断？」。S35 中两位评审要求改写。候选人讲的是直播下单率，可进一步问「同一用户多次进房又下单，你在分子和分母里分别怎样计数？」</p>
+<h3>3　否定、计划和已完成要分别记录</h3><p>S25 说尚未改文案，系统却询问新文案的效果。S36 描述的是计划验收，追问预设已发生修复。下一轮可检查是否把计划当成事实。</p>
+<h3>4　有一条判分与理由不一致</h3><p>S47 的 DeepSeek 第 05 题将付款问法退回，文字理由却支持付款问法。保留原始评分。仅作敏感性检查，若移除此条两版配对记录，偏好新版为 70/86，仍占多数。</p></section>
+<section><h2>04　逐题复核</h2><p class="note">每行依次展示事实依据、岗位相关性、信息增量和采用意愿。评语内的一、二对应各自收到的问法顺序。</p>
+<div class="row"><select id="filter" aria-label="筛选题目"><option>全部</option><option>建议复核</option><option>不同问法</option><option>相同问法</option><option>偏好分歧</option><option>新版有改写或退回</option><option>通用证据追问</option></select><span id="count">60 条</span></div><div id="cases"><!--cases--></div></section>
+<section><h2>05　如何复算与解释</h2>
+<p>使用冻结的面试官工作台 1.2、1.3 本地策略生成问题。新题与首轮回答无逐字重复，包含针对已知问题设计的近似场景。出题者了解既有策略，评审端隐藏版本与旧分数，随机题序和成对选项位置。每题各模型的判断并非独立用户样本。</p>
+<p>A 卷为 ChatGPT 网页临时会话，B 卷为 Gemini 网页新对话，C 卷为 DeepSeek 网页新对话。未锁定模型版本及采样参数。每个模型评 31 个单问和 29 对双问，共 267 组四维评分。评审预测能否获得新信息，未验证候选人实际作答或招聘时长。</p>
+<p>请用同批两版结果比较。上一轮的 74.4% 来自不同题目，不能直接用来算本轮提升。程序和输入按批次归档，解压后可用 Node.js 执行 <code>node summarize.cjs</code> 复核题序、评分和汇总。原始网页回复整理为空格分隔的逐行文本。</p>
+<p><a href="protocol.json">输入及目标</a>　<a href="key.json">题序和版本映射</a>　<a href="results.json">逐条结果</a>　<a href="A-ChatGPT.txt">ChatGPT</a>　<a href="B-Gemini.txt">Gemini</a>　<a href="C-DeepSeek.txt">DeepSeek</a></p></section></main>
+<script>const f=document.getElementById('filter');f.onchange=()=>{let n=0;for(const el of document.querySelectorAll('#cases details')){el.hidden=!el.dataset.tags.split('|').includes(f.value);if(!el.hidden)n++}document.getElementById('count').textContent=n+' 条'}</script></html>

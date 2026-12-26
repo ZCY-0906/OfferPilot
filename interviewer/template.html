@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>OfferPilot · 追问复核 1.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#153044;background:#f2f6f8}
+header{background:#102e45;color:#fff}nav,main{max-width:1150px;margin:auto;padding:20px}
+nav, .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav strong{font-size:21px}nav span{color:#b1dcca}h1,h2,p{margin:0 0 8px}h1{font-size:24px}h2{font-size:17px}
+small,.muted{color:#536c7a;font-size:14px}.layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:17px;margin-top:18px}
+aside,section,article{background:white;border:1px solid #dae4e9;padding:18px;border-radius:15px;margin-bottom:14px}
+aside{align-self:start;padding:12px}button,select,textarea{font:inherit;border:1px solid #c9d8e1;color:inherit;background:white;padding:8px 12px;max-width:100%;border-radius:9px}button,select,summary{cursor:pointer}
+button:hover{border-color:#077869}button:disabled{opacity:.48;cursor:default}button.primary{background:#036958;color:white;border-color:#036958}
+#list{max-height:65vh;overflow:auto;margin-top:9px}#list button{display:block;border:0;width:100%;text-align:left;font-size:14px;padding:9px 6px}
+#list button[aria-current=true],.tag{background:#ddf5ed;color:#006354;font-weight:650}.tag{display:inline-block;border-radius:7px;padding:3px 8px;font-size:13px}
+#filter{width:100%}#answer,textarea{width:100%;display:block;margin:8px 0;resize:vertical}#answer{background:#f6f9fb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.new{border-color:#86bbae;background:#f7fffc}.question{font-size:17px;font-weight:550;margin:10px 0}
+summary{color:#146078}#decide{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#decide button[aria-pressed=true]{background:#133c52;color:white}#msg{color:#8b4310}#result{word-break:break-all}#alert{margin-top:12px;color:#774009}
+@media(max-width:750px){.grid,.layout{display:block}#list{display:flex;max-height:none}#list button{white-space:nowrap;width:auto}main,nav,section,article{padding:13px}h1{font-size:21px}}
+</style>
+<header><nav><strong>OfferPilot　<span>面试官工作台 1.3</span></strong><span>离线复核 · 30 条模拟案例</span></nav></header>
+<main><div class="row"><h1>追问是否符合当前业务？</h1><button id="export">导出本轮记录</button></div>
+<p class="muted">比较 1.2 与 1.3。选择左侧案例，或修改回答试问。仅评追问，不评价候选人。所有内容在本页处理，请使用虚构材料。</p>
+<div id="result" hidden><textarea id="json" rows="5" readonly aria-label="复核 JSON"></textarea><small>复制保存。导出包含本轮已保存的模拟输入。刷新前请导出。</small></div>
+<div class="layout"><aside><select id="filter" aria-label="筛选案例"><option value="all">全部案例</option><option value="bad">旧版一致退回</option><option value="changed">问法有变化</option><option value="AI">AI 产品</option><option value="UX">用户研究</option><option value="DP">数据产品</option></select><div id="list"></div></aside>
+<div><section><div class="row"><h2 id="title"></h2><span class="tag" id="status"></span></div><p id="job" class="muted"></p><p id="prior"></p>
+<b id="prompt"></b><textarea id="answer" rows="3" maxlength="1500" aria-label="模拟回答"></textarea>
+<div class="row"><small id="mode"></small><button id="restore">还原固定回答</button></div><div id="alert"></div></section>
+<div class="grid"><article><small>1.2　上版追问</small><p class="question" id="old"></p><small id="oldWhy"></small></article>
+<article class="new"><span class="tag">1.3　当前追问</span><p class="question" id="now"></p><small id="why"></small></article></div>
+<section><div class="row"><h2>你会采用 1.3 的追问吗？</h2><small id="count"></small></div>
+<div id="decide"><button>直接采用</button><button>改写采用</button><button>退回</button></div>
+<div id="editor" hidden><label>改写后的问题<textarea id="edit" rows="2"></textarea></label></div>
+<div id="reason" hidden><label>原因<textarea id="note" rows="2" maxlength="300" placeholder="指出不符合原话或没有新增信息的部分"></textarea></label></div>
+<div class="row"><button id="save" class="primary">保存决定</button><span id="msg" role="status"></span><button id="next">下一条 →</button></div></section>
+<small>本轮复核与 1.2 模型评分分开保存。修改输入会清空当前未保存的决定。页面刷新后本轮记录清空。</small></div></div></main>
+<script>
+/*POLICY*/
+const samples=/*DATA*/
+/*UI*/
+</script></html>

@@ -67,7 +67,7 @@ function memory(rows){
 function diagnose(c,rows,answer){
  const a=answer.trim(),prior=[c.resume,c.memo,...rows.map(x=>x.a)].join('\n')
  const conflict=comparison(a,prior)
- const uncertain=/记不清|没印象|不好说|忘了|不确定|不记得|没记住|忘记|待核实|没[有做]过|记不得/.test(a)
+ const uncertain=/记不清|没印象|不好说|忘了|不确定|不记得|没记住|忘记|待核实|没[有做]过|记不得/.test(a.replace(/(?:语气|措辞|表述)不确定/g,''))
  const value=facts(a).length>0, who=/我(?!们)|本人|独立|由我/.test(a),team=/我们|团队|大家/.test(a)
  const act=/访谈|分析|查看|读了|问了|记录|归纳|对比|收集|回看|观察|发现|拆解|设计|搭建|标注|负责|测试|验证|制定|调整|复现|整理|改了|沟通|拉取|查看|询问|提出|做了|优化|开发|沟通|调研|分类|查了/.test(a)
  const proof=/反馈|样本|对照|前后|日志|记录|访谈|原话|数据|对比|留言|截图|案例|实验|工单|基线|测试集|试用/.test(a)
@@ -98,6 +98,8 @@ function plan(c,rows,alt=0){
   if(d.conflict)add('事实核对','你在材料和回答中分别提到 '+d.conflict+'。它们指的是同一件事吗？请说明各自的统计范围。','检测到相同单位的不同数值，需核实是否可比。')
   if(d.uncertain)add('事实核对','先放下不确定的部分。能回忆一个你亲手完成的步骤，或一份可以回查的交付物吗？','上一轮提到记忆不确定，先确认有依据的经历。')
   if(d.team&&!d.who)add('个人贡献','你刚刚提到了团队的工作。具体到你本人，哪一个决策是你推动的？','回答使用了团队视角，尚需区分个人贡献。')
+  const scene=interviewScene(c,rows)
+  if(scene)add(scene.label,scene.q,scene.why)
   if((d.direct||d.gap)&&i<4&&/学生|教[学育]|讲题|解题|学段/.test(c.resume+c.jd+a)){
    if(d.gap)add('策略追问','如果学生还没学过 AI 给出的正确解法，你会如何让模型换一种讲法，同时保证答案仍然正确？','根据回答中的知识范围问题，考察策略设计。')
    if(d.direct)add('情境追问','学生只想核对答案时，逐步追问可能让人烦躁。你会如何判断该直接回答还是先提示？','上一轮谈到教学引导，换一种用户意图检验策略。')

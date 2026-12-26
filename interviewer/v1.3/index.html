@@ -1,0 +1,340 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>OfferPilot · 追问复核 1.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#153044;background:#f2f6f8}
+header{background:#102e45;color:#fff}nav,main{max-width:1150px;margin:auto;padding:20px}
+nav, .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav strong{font-size:21px}nav span{color:#b1dcca}h1,h2,p{margin:0 0 8px}h1{font-size:24px}h2{font-size:17px}
+small,.muted{color:#536c7a;font-size:14px}.layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:17px;margin-top:18px}
+aside,section,article{background:white;border:1px solid #dae4e9;padding:18px;border-radius:15px;margin-bottom:14px}
+aside{align-self:start;padding:12px}button,select,textarea{font:inherit;border:1px solid #c9d8e1;color:inherit;background:white;padding:8px 12px;max-width:100%;border-radius:9px}button,select,summary{cursor:pointer}
+button:hover{border-color:#077869}button:disabled{opacity:.48;cursor:default}button.primary{background:#036958;color:white;border-color:#036958}
+#list{max-height:65vh;overflow:auto;margin-top:9px}#list button{display:block;border:0;width:100%;text-align:left;font-size:14px;padding:9px 6px}
+#list button[aria-current=true],.tag{background:#ddf5ed;color:#006354;font-weight:650}.tag{display:inline-block;border-radius:7px;padding:3px 8px;font-size:13px}
+#filter{width:100%}#answer,textarea{width:100%;display:block;margin:8px 0;resize:vertical}#answer{background:#f6f9fb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.new{border-color:#86bbae;background:#f7fffc}.question{font-size:17px;font-weight:550;margin:10px 0}
+summary{color:#146078}#decide{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#decide button[aria-pressed=true]{background:#133c52;color:white}#msg{color:#8b4310}#result{word-break:break-all}#alert{margin-top:12px;color:#774009}
+@media(max-width:750px){.grid,.layout{display:block}#list{display:flex;max-height:none}#list button{white-space:nowrap;width:auto}main,nav,section,article{padding:13px}h1{font-size:21px}}
+</style>
+<header><nav><strong>OfferPilot　<span>面试官工作台 1.3</span></strong><span>离线复核 · 30 条模拟案例</span></nav></header>
+<main><div class="row"><h1>追问是否符合当前业务？</h1><button id="export">导出本轮记录</button></div>
+<p class="muted">比较 1.2 与 1.3。选择左侧案例，或修改回答试问。仅评追问，不评价候选人。所有内容在本页处理，请使用虚构材料。</p>
+<div id="result" hidden><textarea id="json" rows="5" readonly aria-label="复核 JSON"></textarea><small>复制保存。导出包含本轮已保存的模拟输入。刷新前请导出。</small></div>
+<div class="layout"><aside><select id="filter" aria-label="筛选案例"><option value="all">全部案例</option><option value="bad">旧版一致退回</option><option value="changed">问法有变化</option><option value="AI">AI 产品</option><option value="UX">用户研究</option><option value="DP">数据产品</option></select><div id="list"></div></aside>
+<div><section><div class="row"><h2 id="title"></h2><span class="tag" id="status"></span></div><p id="job" class="muted"></p><p id="prior"></p>
+<b id="prompt"></b><textarea id="answer" rows="3" maxlength="1500" aria-label="模拟回答"></textarea>
+<div class="row"><small id="mode"></small><button id="restore">还原固定回答</button></div><div id="alert"></div></section>
+<div class="grid"><article><small>1.2　上版追问</small><p class="question" id="old"></p><small id="oldWhy"></small></article>
+<article class="new"><span class="tag">1.3　当前追问</span><p class="question" id="now"></p><small id="why"></small></article></div>
+<section><div class="row"><h2>你会采用 1.3 的追问吗？</h2><small id="count"></small></div>
+<div id="decide"><button>直接采用</button><button>改写采用</button><button>退回</button></div>
+<div id="editor" hidden><label>改写后的问题<textarea id="edit" rows="2"></textarea></label></div>
+<div id="reason" hidden><label>原因<textarea id="note" rows="2" maxlength="300" placeholder="指出不符合原话或没有新增信息的部分"></textarea></label></div>
+<div class="row"><button id="save" class="primary">保存决定</button><span id="msg" role="status"></span><button id="next">下一条 →</button></div></section>
+<small>本轮复核与 1.2 模型评分分开保存。修改输入会清空当前未保存的决定。页面刷新后本轮记录清空。</small></div></div></main>
+<script>
+
+'use strict'
+const short=(s,n=28)=>s.length>n?s.slice(0,n)+'…':s
+const pairs=[
+ ['用户洞察',/需求|用户|调研|洞察|体验|客户/],['产品策略',/策略|产品设计|场景|功能设计/],['模型评测',/评测|评估|模型选型/],['跨团队协作',/协作|合作|协同|沟通|协调/],['数据分析',/数据|指标|统计|埋点|SQL|Excel/i],['提示词',/prompt|提示词/i],['AI 开发',/开发|编程|AI Coding|代码|API|Skill/i],['运营增长',/运营|转化|留存|增长/],['项目推进',/推进|推动|落地|项目管理/],['设计表达',/视觉|原型|Figma|界面/i],['工程能力',/工程|研发|架构|后端|前端|java|python/i],['内容创作',/内容|新媒体|文案|写作/]]
+function profile(c){
+ const fields=pairs.filter(a=>a[1].test(c.jd)).map(a=>a[0])
+ const req=[...c.jd.matchAll(/(20\d{2})\s*届/g)].map(m=>m[1])
+ const mismatch=req.length&&c.year&&!req.includes(c.year)&&!/不限届|届别不限|届及以后|及之后/.test(c.jd)
+ const event=c.resume.split(/\n|。|；/).map(t=>t.trim()).filter(t=>t.length>=7&&!/@|1\d{10}/.test(t)).sort((a,b)=>rank(b)-rank(a))[0]||c.resume.trim().split('\n')[0]
+ function rank(t){return 2*Number(/负责|参与|主导|完成|搭建|制作|协调/.test(t))+Number(/「|《/.test(t))+pairs.filter(p=>p[1].test(c.jd)&&p[1].test(t)).length*.6}
+ const focus=event.match(/[《「“]([^」》”]{1,30})[」》”]/)?.[1]||short(event,22)
+ return {fields,req,mismatch,event,focus}
+}
+const seed=(c)=>c.sample?'做「校园活动助手」时，你是怎么发现同学们在报名时找不到活动地点的？':'简历中提到「'+profile(c).focus+'」。请讲一个具体问题，你是如何发现它的？'
+const bodyList=['项目经历','细节追问','效果评估','判断与取舍','岗位迁移']
+const hrList=['求职动机','个人贡献','协作沟通','困难与反思','职业选择']
+const first=c=>({label:c.kind==='HR 面'?'求职动机':'项目经历',q:c.kind==='HR 面'?'为什么想应聘「'+c.role+'」？请结合你过去的一段经历谈谈。':seed(c),why:'根据简历与岗位设定开场题。',origin:'本地'})
+
+const quote=s=>'「'+short(s.replace(/\s+/g,' '),25)+'」'
+const countClaims=s=>[...s.matchAll(/(\d+(?:\.\d+)?)\s*(项|条|人|次|个|款|轮|分钟|小时|%|％|天|组)/g)].map(m=>[m[1],m[2].replace('％','%')])
+function comparison(answer,prior){
+ for(const [num,unit] of countClaims(answer)){
+  if(['个','次','轮','天','分钟','小时','%','组'].includes(unit))continue
+  for(const [old,u] of countClaims(prior)){
+   if(u===unit&&old!==num&&!answer.includes(old+u)&&!prior.includes(num+unit))return old+u+' 和 '+num+unit
+  }
+ }
+ return ''
+}
+function diagnose(c,rows,answer){
+ const a=answer.trim(),prior=[c.resume,c.memo,...rows.map(x=>x.a)].join('\n')
+ const conflict=comparison(a,prior)
+ const uncertain=/记不清|没印象|不好说|忘了|不确定|不记得|没记住|忘记|待核实|没[有做]过|记不得/.test(a)
+ const value=countClaims(a).length>0, who=/我(?!们)|本人|独立|由我/.test(a),team=/我们|团队|大家/.test(a)
+ const act=/访谈|分析|查看|读了|问了|记录|归纳|对比|收集|回看|观察|发现|拆解|设计|搭建|标注|负责|测试|验证|制定|调整|复现|整理|改了|沟通|拉取|查看|询问|提出|做了|优化|开发|沟通|调研|分类|查了/.test(a)
+ const proof=/反馈|样本|对照|前后|日志|记录|访谈|原话|数据|对比|留言|截图|案例|实验|工单|基线|测试集|试用/.test(a)
+ const impact=/结果|提升|下降|发现|最终|减少|增加|缩短|改为|改善|降低|验证|决定|结论|失败|变化/.test(a)
+ const gap=/超纲|没学|看不懂|知识范围|学段|年级|没教|超出/.test(a),direct=/直接.{0,5}(答案|结论)|自主思考|引导|启发/.test(a)
+ let comment=''
+ if(!a)comment='本轮跳过。下次先给一个真实例子，交代你负责的部分。'
+ else if(conflict)comment='材料中出现 '+conflict+'。两者可能指不同范围，下次分别说明对象和统计口径。'
+ else if(uncertain)comment='把记不清的部分单独列出。可以先说确定做过的动作，以及可以回查的记录。'
+ else if(team&&!who)comment='这段回答谈到了团队。再补一句你自己负责哪一步，交付了什么。'
+ else if(a.length<14)comment='回答较短。试着补充当时的场景、具体动作和观察到的结果。'
+ else if(value&&!/来源|抽样|样本|分母|统计|来自|记录|日志|按.+计算/.test(a))comment='回答中有数字，补充统计范围、数据来源与口径，让听者能复核。'
+ else if(!act)comment='可以补一个由你做出的具体判断，以及你是如何执行的。'
+ else if(!proof)comment='补一个可核对的细节，例如当时的原话、对比样本或测试记录。'
+ else if(!impact)comment='已经提到了行动和依据。再说明这些信息怎样改变你的下一步决定。'
+ else comment='这段回答包含行动和依据。再讲一个反例或局限，说明结论适用于什么范围。'
+ return {conflict,uncertain,value,team,who,act,proof,impact,gap,direct,comment}
+}
+function plan(c,rows,alt=0){
+ const i=rows.length,p=profile(c),last=rows.at(-1)||{},a=last.a||'',d=last.d||{},hr=c.kind==='HR 面'
+ const topic=p.fields[0]||short(c.jd.split(/[。；\n]/)[0],16),topic2=p.fields[1]||'任务优先级'
+ const t=p.focus, end='「'+short(c.role,26)+'」', project='「'+t+'」',old=rows.map(r=>r.q)
+ let list=[]
+ const add=(label,q,why)=>{if(!old.includes(q)&&!list.some(x=>x.q===q))list.push({label,q,why,origin:'本地'})}
+ if(!i)add(first(c).label,first(c).q,first(c).why)
+ if(i&&a){
+  const nugget=a.split(/[。！？；\n，]/).map(s=>s.trim()).find(s=>s.length>6)||a
+  if(d.conflict)add('事实核对','你在材料和回答中分别提到 '+d.conflict+'。它们指的是同一件事吗？请说明各自的统计范围。','检测到相同单位的不同数值，需核实是否可比。')
+  if(d.uncertain)add('事实核对','先放下不确定的部分。能回忆一个你亲手完成的步骤，或一份可以回查的交付物吗？','上一轮提到记忆不确定，先确认有依据的经历。')
+  if(d.team&&!d.who)add('个人贡献','你刚刚提到了团队的工作。具体到你本人，哪一个决策是你推动的？','回答使用了团队视角，尚需区分个人贡献。')
+  if((d.direct||d.gap)&&i<4&&/学生|教[学育]|讲题|解题|学段/.test(c.resume+c.jd+a)){
+   if(d.gap)add('策略追问','如果学生还没学过 AI 给出的正确解法，你会如何让模型换一种讲法，同时保证答案仍然正确？','根据回答中的知识范围问题，考察策略设计。')
+   if(d.direct)add('情境追问','学生只想核对答案时，逐步追问可能让人烦躁。你会如何判断该直接回答还是先提示？','上一轮谈到教学引导，换一种用户意图检验策略。')
+  }
+  if(d.value&&i<4)add('效果核验','你提到'+quote(nugget)+'。这个数字是怎样得到的？如果重新统计，你会先核对什么？','上轮出现量化信息，核对计算方法和范围。')
+  if(i<3&&a.length<15)add('细节追问','关于'+quote(a)+'，能用一个具体场景说明当时发生了什么、你做了什么吗？','上轮回答较短，优先补充细节。')
+  if(i===1&&/prompt|提示词|模型评测|评测指标|大模型/i.test(a))add('策略追问','请用一个具体案例说明，怎样区分模型能力不足和提示词设计不当？','上一轮涉及模型策略，继续追问问题归因。')
+  if(i===1)add('细节追问','你刚才提到'+quote(nugget)+'。能举一个具体例子，说明你依据什么做出判断吗？','沿用上轮回答中的原话，确认判断依据。')
+ }
+ if(hr){
+  const q=['结合'+project+'，你的哪项优势最适合'+end+'？','回顾'+project+'，你最有成就感的一件事是什么？','请讲一次合作分歧。你是怎么让双方对下一步达成一致的？','回看这段经历，哪一次判断不够准确？你后来怎么调整？','如果拿到两个实习机会，你最看重哪些因素？为什么？']
+  add(hrList[i],q[i],'结合岗位要求和过往经历展开。')
+ }else{
+  const q=['为什么选择做'+project+'？请描述一个能代表用户需求的场景。','在'+project+'中，你尝试过哪些方案，为什么最终选择了其中一个？','针对'+project+'，你如何判断方案有效？请说明一个指标和对照方式。','如果研发资源只够做一个改动，你会优先改什么？会放弃什么？','把这段经验用在'+end+'上，围绕“'+topic+'”，你入职第一周会验证哪个假设？']
+  add(bodyList[i],q[i],'结合目标岗位的核心能力提问。')
+ }
+ add('岗位理解','从'+end+'的职责看，你觉得“'+topic2+'”最难的环节是什么？如何应对？','根据岗位描述提问。')
+ add('反思与取舍','如果重做'+project+'，你会删掉哪个环节，为什么？','考察方案取舍。')
+ add('协作沟通','如果同事不同意你的方案，你会用哪些证据推动讨论？','考察协作过程。')
+ add('场景迁移','请从实际用户的角度，给'+end+'提出一个可以低成本验证的改进方案。','考察场景设计。')
+ add('个人成长','在准备'+end+'时，你发现自己最需要补齐什么？怎样检验学习效果？','考察自我认知。')
+ return list[alt%list.length]
+}
+
+function normal(q){return q.replace(/「[^」]*」/g,'').replace(/[\s，。？：；！]/g,'')}
+const isNum=q=>q.includes('这个数字是怎样得到的')
+function suggest(c,rows,flags){
+ const {a,q:previous,d}=rows.at(-1)
+ const A=plan(c,rows)
+ const change=(label,q,why)=>({label,q,why})
+ // Hard conflicts, genuine uncertainty and unclear ownership keep priority.
+ if(d.conflict)return A
+ if(d.uncertain){
+  const cleaned=a.replace(/不确定(性|表述|措辞|语气|用语|表达|样本|标签)/g,'')
+  if(!(flags&2)||diagnose(c,rows.slice(0,-1),cleaned).uncertain)return A
+  if(/盲评|评审|比例|标注/.test(a))return change('口径界定','怎样界定应纳入分母的表述，才能让两位评审按同一标准判断？','原话在描述标注对象，未明确说记不清。核对指标定义。')
+  return change('概念界定','你会用哪个边界案例解释这个概念？','先核对术语含义，避免推断候选人遗忘。')
+ }
+ if(d.team&&!d.who)return A
+function verifyOrder(a,c,flags,A){
+ if((flags&16)&&/数据|分析/.test(c.role)&&isNum(A.q)&&
+   /(?:刷新[^。！？]{0,12}(?:可能|或许|疑似)|(?:可能|怀疑|猜测)[^。！？]{0,10}刷新)[^。！？]{0,12}重复(?:上报|埋点)/.test(a)&&
+   /(?:查了|查过|核对了|检查了|比对了|看过)订单号|(?:按|用)订单号(?:核对了|查了|比对了)/.test(a)&&
+   !/确认|排除|证实|已验证|验证了|并非|并不|没有|没查|未查|尚未|还没|不是|无法|不可能/.test(a)){
+   return {label:'假设验证',q:'你会怎样用订单号验证，刷新成功页是否导致了重复上报？',why:'回答已说明先查订单号。刷新导致重复上报仍是假设，追问验证方法。'}
+ }
+}
+ const verified=verifyOrder(a,c,flags,A);if(verified)return verified
+ if(isNum(A.q)){
+  if((flags&1)&&normal(A.q)===normal(previous)){
+   if((flags&4)&&/用户研究|用研/.test(c.role)&&/访谈|招募/.test(a))return change('样本偏差','这批受访者的共同特征，可能让你漏掉哪类用户的需求？','上轮已问统计口径。补查招募偏差对结论的影响。')
+   if((flags&4)&&/数据|分析/.test(c.role)&&/订单|去重|用户数/.test(a))return change('指标边界','如果要从订单数推算报名用户数，还需要哪些信息？','上轮已核对统计口径。检查从订单到用户的推断边界。')
+   return change('决策依据','这组数字具体影响了你做的哪项决定？','上轮已经问过统计口径，转向决策过程。')
+  }
+  const unit=a.split(/[，。；！？]/).find(x=>countClaims(x).length)
+  if((flags&8)&&unit)return change('统计口径','你提到「'+unit+'」。这个数字是怎样得到的？如果重新统计，你会先核对什么？','引用包含数量的原句，便于核对。')
+  return A
+ }
+ if(flags&4){
+  if(/AI|模型/i.test(c.role)&&/错误|模型|标注/.test(a)){
+   if(/研发|优先/.test(a))return change('验收条件','你会如何把这个优先级写成研发能直接验收的规则？','从个人取舍进一步核对交付。')
+   if(/标注/.test(a))return change('评审一致性','两位标注员判断不同的时候，你会怎样裁决？','确认标准能否复现。')
+   return change('错误归因','你会如何区分原始转写错误和摘要改写带来的偏差？','从举例转向模型错误归因。')
+  }
+  if(/用户研究|用研/.test(c.role)){
+   if(/文案|原版|改成/.test(a))return change('验证设计','你会观察哪个行为，判断新文案减少了误解？','从设计方案转到验证方法。')
+   if(/补招|样本/.test(a))return change('招募设计','你会如何设置筛选条件，才能招到之前没有覆盖的人？','从样本缺口转到招募执行。')
+  }
+  if(/数据|分析/.test(c.role)){
+   if(/补历史|验收/.test(a))return change('数据验收','修复后，你会用哪一项独立记录验证看板数字？','核对数据质量和验收依据。')
+   if(/转化率|去重用户/.test(a))return change('漏斗定义','如果访客跨天报名，当前统计窗口会怎样影响转化率？','核对漏斗时间边界。')
+  }
+ }
+ return A
+}
+
+// Scene rules are deliberately grounded in the latest answer. Role and JD
+// can narrow a rule, but cannot establish that an activity took place.
+function interviewScene(c, rows, previous = null) {
+  const {a = '', d = {}} = rows.at(-1) || {}
+  const role = c.role || ''
+  const proposal = (label, q, why) => ({label, q, why, origin:'本地'})
+  const fallback = () => proposal('判断依据', '你会拿出哪条原始记录来支持刚才的判断？', '缺少适用场景的直接证据，先核对依据。')
+  const termOnly = a.replace(/不确定(?:性|表述|措辞|语气|用语|表达|样本|标签)|(?:语气|措辞|表述)不确定/g, '')
+  if (!a || c.kind === 'HR 面' || d.conflict || (d.team && !d.who) ||
+      (d.uncertain && /记不清|没印象|不好说|忘了|不确定|不记得|没记住|忘记|待核实|没[有做]过|记不得/.test(termOnly))) return previous
+
+  const transcript = /转写|转录|语音识别/.test(a) && /摘要|纪要/.test(a)
+  const signup = /报名/.test(a) && /订单/.test(a)
+  function select() {
+    if (/AI|模型/i.test(role)) {
+      if (/语气不确定|措辞不确定|表述不确定/.test(a)) {
+        return proposal('标注边界','什么样的表达会被你标为语气不确定？','描述对象是句子，核对标注标准。')
+      }
+      if (/合同|条款|协议/.test(a) && /过期|失效|旧版|版本/.test(a)) {
+        return proposal('版本追溯','你会怎样核对被引用条款在当时是否有效？','先确认版本与生效时间，避免假设错误发生在哪个环节。')
+      }
+      if (/换货/.test(a) && /退款/.test(a) && /分到|误分|归类|识别|分类|标签/.test(a)) {
+        return proposal('分类边界','你会用什么例子检验模型能否区分换货和退款请求？','回答给出了两类意图，追问区分依据。')
+      }
+      if (transcript && /错误|偏差|不一致|有误/.test(a)) {
+        return proposal('错误归因','你会如何区分原始转写错误和摘要改写带来的偏差？','原话同时包含转写和摘要，可以分环节定位。')
+      }
+    }
+    if (/数据|分析/.test(role)) {
+      if (/签收/.test(a) && /包裹|运单|快递/.test(a)) {
+        return proposal('签收口径','如果同一运单有多条签收记录，你会依据什么决定保留哪一条？','追问重复记录的处理，保留物流场景。')
+      }
+      const reload = /刷新|重载|重新加载/.test(a)
+      const duplicate = /重复(?:上报|埋点|发送)|(?:发|报|触发|发送|上报)了?(?:两|2)(?:次|遍)/.test(a)
+      const checked = /(?:查|看|核对|比对|检查|核查)(?:了|过)订单(?:号|编号)|(?:按|用)订单(?:号|编号).{0,7}(?:核对|比对|查|检查)/.test(a)
+      const pending = /(?:未|没有|没|无法|不曾|未能)(?:来得及)?(?:按|用)?(?:查|看|核对|比对|检查|核查)?(?:了|过)?订单(?:号|编号)|(?:打算|计划|准备|将要|需要).{0,8}订单(?:号|编号)/.test(a)
+      const resolved = /已(?:经)?(?:确认|排除|验证|证实)|并非|不可能|不是|排除了|确认了|证实了/.test(a)
+      if (reload && duplicate && checked && !pending && !resolved && /可能|怀疑|猜测|疑似|或许|推测/.test(a)) {
+        return proposal('假设验证','除了订单号，还需要什么证据验证页面刷新是否导致了重复上报？','已核对订单标识，仍需验证重复上报的原因。')
+      }
+      if (previous?.label === '假设验证' && (pending || resolved)) return fallback()
+    }
+    if (/用户研究|用研/.test(role) && /样本|补招/.test(a) && /补齐|补足|补全|完成补招/.test(a)) {
+      return proposal('样本覆盖','你依据什么判断补招后的样本已覆盖原先的缺口？','候选人已说明补招完成，改问覆盖标准。')
+    }
+    return previous
+  }
+  let out = select()
+  if (!out) return null
+  // Check the generated question, not the quoted part of a candidate's answer.
+  const text = out.q.replace(/「[^」]*」/g, '')
+  if ((/原始转写|摘要改写/.test(text) && !transcript) ||
+      (/报名用户数/.test(text) && !signup) ||
+      (/看板数字/.test(text) && !/看板/.test(a)) ||
+      (/新文案/.test(text) && !/文案/.test(a)) ||
+      (/访客跨天报名/.test(text) && !/报名/.test(a))) {
+    if (/转化率/.test(a) && /付款/.test(a)) {
+      out = proposal('转化窗口','如果用户跨天付款，当前统计窗口会怎样影响转化率？','沿用原话中的付款行为。')
+    } else {
+      out = fallback()
+    }
+  }
+  if (rows.some(r => r.q === out.q)) {
+    const next = fallback()
+    if (!rows.some(r => r.q === next.q)) return next
+    return previous ? proposal('复盘','回看这段经历，你最想重新验证哪一个判断？','前面已问过依据，改问复盘。') : null
+  }
+  return out
+}
+
+function evaluate(t) {
+  const history=[...t.rows,{q:t.q,a:t.a}]
+  const rows=history.map((r,i)=>({...r,d:diagnose(t.c,history.slice(0,i),r.a)}))
+  const before=suggest(t.c,rows,31)
+  return {before,after:interviewScene(t.c,rows,before)}
+}
+
+const samples=[{"id":"AI01","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「客服路由」项目。","kind":"业务面","memo":""},"rows":[],"q":"你怎样处理咨询意图相似的工单？","a":"我把退款和仅退款做成了不同标签，模型经常把换货请求分到退款类。","rule":"禁词,转写,摘要"},{"id":"AI02","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「合同检索」项目。","kind":"业务面","memo":""},"rows":[],"q":"你怎么判断检索返回的条款是否可用？","a":"我逐句查看模型给出的合同条款，发现它引用了过期版本。","rule":"禁词,转写,摘要"},{"id":"AI03","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「商品标题助手」项目。","kind":"业务面","memo":""},"rows":[],"q":"你用什么数据做第一轮测试？","a":"我从服饰类目里随机抽样，最后留下了64条商品标题。","rule":"数字"},{"id":"AI04","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「语音字幕」项目。","kind":"业务面","memo":""},"rows":[],"q":"识别准确率是怎样算出来的？","a":"当时的准确率我记不清了，但我留存了每次测试的对照表。","rule":"回忆"},{"id":"AI05","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「知识库评审」项目。","kind":"业务面","memo":""},"rows":[],"q":"如何处理存在多种解释的回复？","a":"我把带有不确定措辞的回复单独标注，评审时统计它们的比例。","rule":"术语"},{"id":"AI06","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「内容质检」项目。","kind":"业务面","memo":""},"rows":[],"q":"你们怎样判断系统输出能否发布？","a":"我们对敏感表述做了多轮标注，还和研发一起检查了上线条件。","rule":"个人"},{"id":"AI07","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「线索提取」项目。","kind":"业务面","memo":""},"rows":[{"q":"请概述这次项目中的样本或数量。","a":"我查看了48条。"}],"q":"你抽检的记录有多少？","a":"我实际查看了52条。","rule":"冲突"},{"id":"AI08","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「播客摘要」项目。","kind":"业务面","memo":""},"rows":[],"q":"你发现了什么质量问题？","a":"我跟着录音逐句核对，发现摘要里的地名错误可能来自原始转写。","rule":"开放"},{"id":"AI09","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「话术审核」项目。","kind":"业务面","memo":""},"rows":[],"q":"你怎样记录审核中的边界问题？","a":"我把语气不确定的句子单列，交给另一名审核员复查。","rule":"术语"},{"id":"AI10","c":{"role":"AI 产品实习生","jd":"分析模型失败原因，设计评测标准和优化方案。","resume":"参与「邮件分类」项目。","kind":"业务面","memo":""},"rows":[{"q":"请概述这次项目中的样本或数量。","a":"我抽了80条工单。"}],"q":"你提到「我抽了80条工单」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我用的是月底导出的80条工单，排除了系统自动回复。","rule":"换题"},{"id":"UX01","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「出行调研」项目。","kind":"业务面","memo":""},"rows":[],"q":"访谈招募进展如何？","a":"我在地铁站做了现场招募，最终邀请到16人。","rule":"数字"},{"id":"UX02","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「会员流失」项目。","kind":"业务面","memo":""},"rows":[{"q":"请概述这次项目中的样本或数量。","a":"我访谈了12人。"}],"q":"你提到「我访谈了12人」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我从客服登记的取消续订名单中联系了12人访谈。","rule":"换题"},{"id":"UX03","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「新手引导」项目。","kind":"业务面","memo":""},"rows":[],"q":"受访者在哪一步退出了？","a":"我看到用户总是找不到跳过按钮，后来把按钮文案改得更直白。","rule":"开放"},{"id":"UX04","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「支付失败研究」项目。","kind":"业务面","memo":""},"rows":[],"q":"你如何确定样本范围？","a":"我按支付渠道做了配额，还补招了只使用现金的用户，样本缺口已经补齐。","rule":"禁词,招到之前没有覆盖的人"},{"id":"UX05","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「阅读器体验」项目。","kind":"业务面","memo":""},"rows":[],"q":"这次调研产出了哪些结论？","a":"团队收集了24条反馈，并一起整理了阅读器设置相关的投诉。","rule":"个人"},{"id":"UX06","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「问卷回收」项目。","kind":"业务面","memo":""},"rows":[],"q":"最终有多少人完成问卷？","a":"我忘了最终收回多少份，问卷后台应该还能导出。","rule":"回忆"},{"id":"UX07","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「生鲜配送」项目。","kind":"业务面","memo":""},"rows":[],"q":"你们研究了哪些使用障碍？","a":"我跟访视障用户购买蔬菜的过程，发现读屏会跳过商品规格。","rule":"开放"},{"id":"UX08","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「社区活动」项目。","kind":"业务面","memo":""},"rows":[{"q":"请概述这次项目中的样本或数量。","a":"我登记了18人。"}],"q":"这些家庭都到场了吗？","a":"最后我登记了15人。","rule":"冲突"},{"id":"UX09","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「设备配网」项目。","kind":"业务面","memo":""},"rows":[],"q":"你选了哪种测试方式？","a":"我让用户在家里独立连接路由器，用手机录下卡住的步骤。","rule":"开放"},{"id":"UX10","c":{"role":"用户研究实习生","jd":"设计研究与招募方案，识别样本偏差，验证用户需求。","resume":"参与「借伞机研究」项目。","kind":"业务面","memo":""},"rows":[{"q":"请概述这次项目中的样本或数量。","a":"我访谈了21人。"}],"q":"你提到「我访谈了21人」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我把现场拦访和电话访谈合并，去重后共21人。","rule":"换题"},{"id":"DP01","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「电商支付」项目。","kind":"业务面","memo":""},"rows":[],"q":"你检查过哪些异常记录？","a":"当天记录了310次支付事件，刷新成功页可能触发重复上报，我核对了订单号。","rule":"验证"},{"id":"DP02","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「演出票务」项目。","kind":"业务面","memo":""},"rows":[],"q":"你从日志发现了什么？","a":"我找到36次购票成功事件，怀疑刷新成功页引发了重复上报，先比对了订单号。","rule":"验证"},{"id":"DP03","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「酒店预订」项目。","kind":"业务面","memo":""},"rows":[],"q":"你如何排查预订量异常？","a":"成功事件有170次，我怀疑成功页重载让埋点发了两遍，已经按订单编号做过比对。","rule":"验证"},{"id":"DP04","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「线上缴费」项目。","kind":"业务面","memo":""},"rows":[],"q":"请介绍缴费看板的问题。","a":"我发现了42次多余的成功事件，刷新成功页可能导致重复上报，我查了订单号，还没验证原因。","rule":"验证"},{"id":"DP05","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「票券核销」项目。","kind":"业务面","memo":""},"rows":[],"q":"你如何定位核销回调异常？","a":"我核对了订单号，发现19次回调超时重试，已经排除刷新成功页导致重复上报。","rule":"不归因"},{"id":"DP06","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「课程下单」项目。","kind":"业务面","memo":""},"rows":[],"q":"你掌握了哪些线索？","a":"我看到95次提交，刷新成功页可能导致重复上报，不过我尚未查过订单号。","rule":"不归因"},{"id":"DP07","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「广告归因」项目。","kind":"业务面","memo":""},"rows":[],"q":"你用什么口径统计点击？","a":"我去掉了内部测试账号，保留了640次有效点击。","rule":"数字"},{"id":"DP08","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「埋点迁移」项目。","kind":"业务面","memo":""},"rows":[],"q":"你怎么核对历史数据？","a":"我们做了看板验收，还请业务同学复查了历史指标。","rule":"个人"},{"id":"DP09","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「会员增长」项目。","kind":"业务面","memo":""},"rows":[],"q":"你如何界定会员转化？","a":"我把同一天内试用后付款的去重用户算入转化率分子。","rule":"开放"},{"id":"DP10","c":{"role":"数据产品实习生","jd":"定义指标口径，排查数据异常，验证数据质量。","resume":"参与「物流大屏」项目。","kind":"业务面","memo":""},"rows":[{"q":"请概述这次项目中的样本或数量。","a":"当天签收了73个包裹。"}],"q":"你提到「当天签收了73个包裹」。这个数字是怎样得到的？如果重新统计，你会先核对什么？","a":"我从运单表导出并去重，只保留当日签收的73个包裹。","rule":"换题"}]
+const $=id=>document.getElementById(id)
+const scores=new Map(samples.map(t=>[t.id,evaluate(t)]))
+const rejected=['AI01','AI02','DP10']
+let current=samples[0],visible=samples,decision='',result
+const records=[]
+function changed(t){
+ const {before,after}=scores.get(t.id)
+ return before.q!==after.q
+}
+function list(){
+ const k=$('filter').value
+ visible=samples.filter(t=>k==='all'||(k==='bad'?rejected.includes(t.id):k==='changed'?changed(t):t.id.startsWith(k)))
+ if(!visible.includes(current))current=visible[0]
+ $('list').replaceChildren(...visible.map(t=>{
+   const b=document.createElement('button')
+   b.textContent=t.id+'　'+t.c.resume.split('「')[1].split('」')[0]+(records.some(r=>r.id===t.id&&r.fixed)?' ✓':'')
+   b.setAttribute('aria-current',String(t===current))
+   b.onclick=()=>{current=t;selectCase()}
+   return b
+ }))
+}
+function choose(v){
+ decision=v
+ $('editor').hidden=v!=='改写采用'
+ $('reason').hidden=!v||v==='直接采用'
+ $('save').disabled=!v
+ for(const b of $('decide').children)b.setAttribute('aria-pressed',String(b.textContent===v))
+ $('msg').textContent=v?'尚未保存':''
+ $('result').hidden=true
+}
+function show(){
+ choose('')
+ const a=$('answer').value.trim(),fixed=a===current.a
+ result=a?evaluate({...current,a}):null
+ $('edit').value=result?.after.q||''
+ $('note').value=''
+ $('now').textContent=result?.after.q||'请补充模拟回答'
+ $('old').textContent=result?.before.q||'等待输入'
+ $('why').textContent=result?.after.why||''
+ $('oldWhy').textContent=result?.before.why||''
+ $('mode').textContent=fixed?'固定样本 · 可直接编辑':'自定义输入 · 不计入固定样本'
+ $('status').textContent=!a?'等待输入':result.after.q===result.before.q?'问法相同':'问法已变更'
+ $('alert').textContent=fixed&&rejected.includes(current.id)?'1.2 中三位 AI 评审均退回此题。1.3 尚待独立评审。':''
+ $('count').textContent='固定样本已评 '+new Set(records.filter(r=>r.fixed).map(r=>r.id)).size+' / 30'
+ const prior=records.findLast(r=>r.id===current.id&&r.answer===a)
+ if(prior)$('msg').textContent='上次保存 · '+prior.decision
+ for(const b of $('decide').children)b.disabled=!a
+}
+function selectCase(){
+ list()
+ const {id,c,rows,q,a}=current
+ $('title').textContent=id+' · '+c.role+'　'+c.resume
+ $('job').textContent=c.jd
+ $('prior').textContent=rows.map(x=>'前文　'+x.q+'　'+x.a).join('\n')
+ $('prompt').textContent=q
+ $('answer').value=a
+ show()
+}
+$('filter').onchange=selectCase
+$('answer').oninput=show
+$('restore').onclick=selectCase
+$('next').onclick=()=>{
+ current=visible[(visible.indexOf(current)+1)%visible.length]
+ selectCase()
+ $('list').querySelector('[aria-current=true]').scrollIntoView({block:'nearest',inline:'nearest'})
+ window.scrollTo(0,0)
+}
+for(const b of $('decide').children)b.onclick=()=>choose(b.textContent)
+$('save').onclick=()=>{
+ if(!decision||!result)return
+ const note=$('note').value.trim(),edit=$('edit').value.trim(),a=$('answer').value.trim()
+ if(decision!=='直接采用'&&!note){$('msg').textContent='请说明原因。尚未保存。';return}
+ if(decision==='改写采用'&&(!edit||edit===result.after.q)){$('msg').textContent='请修改问法。尚未保存。';return}
+ records.push({time:new Date().toISOString(),id:current.id,fixed:a===current.a,answer:a,previous:result.before.q,
+   proposal:result.after.q,decision,reason:decision==='直接采用'?null:note,
+   question:decision==='退回'?null:decision==='直接采用'?result.after.q:edit})
+ list();show()
+}
+$('export').onclick=()=>{
+ $('json').value=JSON.stringify({version:'interviewer-1.3',records,latest:records.filter((r,i)=>records.findLastIndex(t=>t.id===r.id&&t.answer===r.answer)===i)},null,2)
+ $('result').hidden=false;$('json').select()
+}
+selectCase()
+
+</script></html>

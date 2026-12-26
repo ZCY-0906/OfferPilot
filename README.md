@@ -2,6 +2,12 @@
 
 中文模拟面试练习工具。导入简历与岗位 JD，逐项核对申请条件、能力要求与简历中的证据。点击「练这题」，用文字、语音或视频练习 5 轮快速面试或 8 轮项目深挖。
 
+## 面试官工作台 · 追问策略实验
+
+[下载 1.3 单文件工作台](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/interviewer-v1.3.0/interviewer/v1.3/index.html) · [阅读新版复测说明](interviewer/v1.3/README.md) · [查看 1.2 评测数据与失败案例](interviewer/v1.2/README.md)
+
+保存 HTML 后用浏览器打开，筛选「旧版一致退回」可对照三道问题。工作台使用模拟材料评估追问，不给候选人评分。面试官端与下方求职练习端分别保留版本。根目录最新版练习页也接入了场景规则，适用于本地业务面追问，不改变外部模型接口。
+
 ![简历和岗位材料导入页](docs/import.png)
 
 ![OfferPilot 练习页，展示校园活动项目的开场题、录音录像按钮和岗位要点](docs/preview.png)

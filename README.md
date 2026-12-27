@@ -4,6 +4,10 @@
 
 ## 面试官工作台 · 追问策略实验
 
+**[1.4 结构化面试纪要与证据复核](interviewer/v1.4/README.md)** · [下载 1.4 单文件工作台](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/interviewer-v1.4.0/interviewer/v1.4/index.html)
+
+导入带说话人标签的逐字稿，定位五个考察维度的原话，补问缺失信息，再人工复核并导出纪要。下载后用浏览器离线打开。默认提供三个虚构案例，不自动评价候选人。1.3 工作台及历史实验继续保留。
+
 [第二轮盲评与失败案例 · OP60-02](interviewer/evaluations/OP60-02/README.md)　同一批 60 条模拟对话中，三家模型对追问的直接采用意愿从 63.3% 提升至 91.1%。五项预设目标达到四项，岗位相关性为 96.7%，低于 97% 目标。数据仅反映离线模型评审。
 
 [下载 1.3 单文件工作台](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/interviewer-v1.3.0/interviewer/v1.3/index.html) · [阅读新版复测说明](interviewer/v1.3/README.md) · [查看 1.2 评测数据与失败案例](interviewer/v1.2/README.md)

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:">
+<title>OfferPilot · 面试官工作台 1.4</title>
+<style>/*STYLE*/</style></head><body>
+<header><div class="wrap bar"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#2356dc" d="M1 13 31 1 19 31l-5-13Z"/><path fill="#80aaff" d="m1 13 30-12-17 17Z"/><path fill="white" d="M10 17 28 4 14 19Z"/></svg>OfferPilot <small>1.4</small></div>
+<nav><button id="review">面试复核</button><button id="minutes">结构化纪要</button></nav>
+<div class="tools"><span class="local"><i></i>本地处理</span><button class="primary" id="export"><span data-icon="download"></span>导出纪要</button></div></div></header>
+<main class="wrap">
+<div class="heading"><div><div class="eyebrow">面试官工作台 <span>/</span> <b id="kind"></b></div>
+<h1><span id="role"></span><em id="project"></em></h1></div>
+<div class="tools"><button id="examples"><span data-icon="swap"></span>切换示例</button><button id="import"><span data-icon="plus"></span>导入逐字稿</button></div></div>
+<div id="work" class="layout">
+<section class="panel transcript"><div class="row heading2"><h2><span data-icon="text"></span>面试逐字稿 <small id="lineCount"></small></h2><button class="link" id="change">编辑全文</button></div>
+<div id="timeline" tabindex="0" aria-label="面试逐字稿"></div>
+<div class="row bottom"><small>点击候选人原话，关联考察维度</small><button id="append"><span data-icon="plus"></span>补充问答</button></div></section>
+<aside>
+<section class="panel overview"><div class="row"><h2><span data-icon="chart"></span>考察维度</h2><div class="stat"><b id="count"></b> / 5 有依据</div></div>
+<div id="bars"></div><div id="dimensions"></div>
+<div class="row divider"><small id="progress"></small><button class="link" id="openNotes">复核纪要 <span data-icon="arrow"></span></button></div></section>
+<section class="panel prompt" id="suggestion"></section></aside>
+</div>
+<div id="notes" hidden></div>
+<footer>仅用于辅助记录 · 有依据表示找到候选人自述，真实性仍需核实。刷新会清空本页内容，请先导出。</footer>
+</main>
+<dialog id="modal"><form id="form"><div class="row"><h2 id="modalTitle"></h2><button id="close" type="button" class="icon" aria-label="关闭">×</button></div>
+<div id="fields"></div><p id="error" role="alert"></p><div class="actions"><button id="cancel" type="button">取消</button><button class="primary" id="submit">保存</button></div>
+</form></dialog>
+<div id="notice" role="status"></div>
+<script>
+/*CORE*/
+/*VIEW*/
+</script></body></html>

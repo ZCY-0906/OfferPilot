@@ -4,6 +4,10 @@
 
 ## 面试官工作台 · 追问策略实验
 
+**[1.5 个人贡献、回答更正与口语计数](interviewer/v1.5/README.md)** · [下载 1.5 单文件工作台](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/interviewer-v1.5.0/interviewer/v1.5/index.html)
+
+打开「切换示例」中的「预约提醒」，查看个人分工、按用户去重和跨项目更正。两组各 20 条虚构开发用例均通过指定维度判断，详见[复测记录](tests/evidence15/)。实际业务效果尚待独立验证。
+
 **[1.4 结构化面试纪要与证据复核](interviewer/v1.4/README.md)** · [下载 1.4 单文件工作台](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/interviewer-v1.4.0/interviewer/v1.4/index.html)
 
 导入带说话人标签的逐字稿，定位五个考察维度的原话，补问缺失信息，再人工复核并导出纪要。下载后用浏览器离线打开。默认提供三个虚构案例，不自动评价候选人。1.3 工作台及历史实验继续保留。

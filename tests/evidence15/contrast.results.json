@@ -1,0 +1,378 @@
+{
+  "report": [
+    {
+      "correct": 11,
+      "falsePositive": 4,
+      "missed": 5,
+      "pairs": 1
+    },
+    {
+      "correct": 20,
+      "falsePositive": 0,
+      "missed": 0,
+      "pairs": 10
+    }
+  ],
+  "data": [
+    {
+      "id": "N01A",
+      "dim": "个人贡献",
+      "input": "面试官：活动方案由谁制定？\n候选人：我们一起讨论过，但最后由我制定了活动方案。",
+      "expected": true,
+      "before": {
+        "match": false,
+        "label": "待核实",
+        "quote": "我们一起讨论过，但最后由我制定了活动方案。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我们一起讨论过，但最后由我制定了活动方案。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N01B",
+      "dim": "个人贡献",
+      "input": "面试官：活动方案由谁制定？\n候选人：我的同事负责制定活动方案。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "未提及",
+        "quote": "",
+        "source": 0
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我的同事负责制定活动方案。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N02A",
+      "dim": "个人贡献",
+      "input": "面试官：谁维护词表？\n候选人：我在运营组负责维护词表。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我在运营组负责维护词表。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我在运营组负责维护词表。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N02B",
+      "dim": "个人贡献",
+      "input": "面试官：谁维护词表？\n候选人：我带的团队负责维护词表。",
+      "expected": false,
+      "before": {
+        "match": false,
+        "label": "有依据",
+        "quote": "我带的团队负责维护词表。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我带的团队负责维护词表。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N03A",
+      "dim": "项目成果",
+      "input": "面试官：等待时长发生了什么变化？\n候选人：高峰期等待时长由半小时降至十分钟。",
+      "expected": true,
+      "before": {
+        "match": false,
+        "label": "待核实",
+        "quote": "高峰期等待时长由半小时降至十分钟。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "高峰期等待时长由半小时降至十分钟。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N03B",
+      "dim": "项目成果",
+      "input": "面试官：等待时长发生了什么变化？\n候选人：我们希望把高峰期等待时长由半小时降至十分钟。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们希望把高峰期等待时长由半小时降至十分钟。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们希望把高峰期等待时长由半小时降至十分钟。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N04A",
+      "dim": "项目成果",
+      "input": "面试官：新流程的表现呢？\n候选人：平均等待时间从8分钟缩短到3分钟。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "平均等待时间从8分钟缩短到3分钟。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "平均等待时间从8分钟缩短到3分钟。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N04B",
+      "dim": "项目成果",
+      "input": "面试官：新流程的表现呢？\n候选人：我们力争把平均等待时间从8分钟缩短到3分钟。",
+      "expected": false,
+      "before": {
+        "match": false,
+        "label": "有依据",
+        "quote": "我们力争把平均等待时间从8分钟缩短到3分钟。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们力争把平均等待时间从8分钟缩短到3分钟。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N05A",
+      "dim": "指标口径",
+      "input": "面试官：访客怎么算？\n候选人：一个访客一天进来好几回也只记一人。",
+      "expected": true,
+      "before": {
+        "match": false,
+        "label": "未提及",
+        "quote": "",
+        "source": 0
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "一个访客一天进来好几回也只记一人。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N05B",
+      "dim": "指标口径",
+      "input": "面试官：访客怎么算？\n候选人：一个访客来两回究竟记几人我得查一下。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "未提及",
+        "quote": "",
+        "source": 0
+      },
+      "after": {
+        "match": true,
+        "label": "未提及",
+        "quote": "",
+        "source": 0
+      }
+    },
+    {
+      "id": "N06A",
+      "dim": "指标口径",
+      "input": "面试官：订单的分母定了吗？\n候选人：分母取所有支付成功的订单。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "分母取所有支付成功的订单。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "分母取所有支付成功的订单。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N06B",
+      "dim": "指标口径",
+      "input": "面试官：订单的分母定了吗？\n候选人：订单的分母还要找财务确认。",
+      "expected": false,
+      "before": {
+        "match": false,
+        "label": "有依据",
+        "quote": "订单的分母还要找财务确认。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "订单的分母还要找财务确认。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N07A",
+      "dim": "方案取舍",
+      "input": "面试官：为什么放弃短信？\n候选人：短信每条都要花钱，所以改用站内信。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "短信每条都要花钱，所以改用站内信。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "短信每条都要花钱，所以改用站内信。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N07B",
+      "dim": "方案取舍",
+      "input": "面试官：为什么放弃短信？\n候选人：我们改用站内信，理由我忘了。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们改用站内信，理由我忘了。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们改用站内信，理由我忘了。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N08A",
+      "dim": "方案取舍",
+      "input": "面试官：为什么改用缓存？\n候选人：请求太多会把数据库打满，最终改用本地缓存。",
+      "expected": true,
+      "before": {
+        "match": false,
+        "label": "待核实",
+        "quote": "请求太多会把数据库打满，最终改用本地缓存。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "请求太多会把数据库打满，最终改用本地缓存。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N08B",
+      "dim": "方案取舍",
+      "input": "面试官：为什么改用缓存？\n候选人：我们改用本地缓存。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们改用本地缓存。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们改用本地缓存。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N09A",
+      "dim": "效果验证",
+      "input": "面试官：核对过发票记录吗？\n候选人：我逐张核对了发票记录。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我逐张核对了发票记录。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我逐张核对了发票记录。",
+        "source": 2
+      }
+    },
+    {
+      "id": "N09B",
+      "dim": "效果验证",
+      "input": "面试官：核对过发票记录吗？\n候选人：我逐张核对了发票记录。\n面试官：你指的哪一期？\n候选人：记错了，那是上一个项目的事。",
+      "expected": false,
+      "before": {
+        "match": false,
+        "label": "有依据",
+        "quote": "我逐张核对了发票记录。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "记错了，那是上一个项目的事。",
+        "source": 4
+      }
+    },
+    {
+      "id": "N10A",
+      "dim": "效果验证",
+      "input": "面试官：回访做了吗？\n候选人：我回访了十名用户。\n面试官：还有补充吗？\n候选人：更正一下，是十二名用户，已经回访过。",
+      "expected": true,
+      "before": {
+        "match": false,
+        "label": "待核实",
+        "quote": "更正一下，是十二名用户，已经回访过。",
+        "source": 4
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "更正一下，是十二名用户，已经回访过。",
+        "source": 4
+      }
+    },
+    {
+      "id": "N10B",
+      "dim": "效果验证",
+      "input": "面试官：回访做了吗？\n候选人：我回访了十名用户。\n面试官：还有补充吗？\n候选人：更正一下，回访还没做。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "更正一下，回访还没做。",
+        "source": 4
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "更正一下，回访还没做。",
+        "source": 4
+      }
+    }
+  ]
+}

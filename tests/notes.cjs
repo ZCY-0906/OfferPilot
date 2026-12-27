@@ -1,5 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const policy=fs.readFileSync(require.resolve('../interviewer/v1.4/evidence.js'),'utf8')
+const version=process.argv.includes('--v15')?'v1.5':'v1.4'
+const policy=fs.readFileSync(require.resolve('../interviewer/'+version+'/evidence.js'),'utf8')
 const {examples,parse,identify,draft,followup}=Function(policy+';return {examples,parse,identify,draft,followup}')()
 const read=text=>identify(parse(text)),level=t=>read(t).map(x=>x.level)
 const tests=[

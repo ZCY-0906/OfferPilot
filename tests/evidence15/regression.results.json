@@ -1,0 +1,378 @@
+{
+  "report": [
+    {
+      "correct": 14,
+      "falsePositive": 3,
+      "missed": 3,
+      "pairs": 4
+    },
+    {
+      "correct": 20,
+      "falsePositive": 0,
+      "missed": 0,
+      "pairs": 10
+    }
+  ],
+  "data": [
+    {
+      "id": "P01A",
+      "dim": "个人贡献",
+      "input": "面试官：谁设计了投诉分流流程？\n候选人：我负责设计了投诉分流流程。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我负责设计了投诉分流流程。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我负责设计了投诉分流流程。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P01B",
+      "dim": "个人贡献",
+      "input": "面试官：谁设计了投诉分流流程？\n候选人：我们团队负责设计了投诉分流流程。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们团队负责设计了投诉分流流程。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们团队负责设计了投诉分流流程。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P02A",
+      "dim": "个人贡献",
+      "input": "面试官：谁做了结算规则？\n候选人：我主导了结算规则设计。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我主导了结算规则设计。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我主导了结算规则设计。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P02B",
+      "dim": "个人贡献",
+      "input": "面试官：谁做了结算规则？\n候选人：我所在的小组主导了结算规则设计。",
+      "expected": false,
+      "before": {
+        "match": false,
+        "label": "有依据",
+        "quote": "我所在的小组主导了结算规则设计。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我所在的小组主导了结算规则设计。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P03A",
+      "dim": "项目成果",
+      "input": "面试官：上线进展怎么样？\n候选人：首批门店已经上线了扫码点单。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "首批门店已经上线了扫码点单。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "首批门店已经上线了扫码点单。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P03B",
+      "dim": "项目成果",
+      "input": "面试官：上线进展怎么样？\n候选人：首批门店计划下周上线扫码点单。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "首批门店计划下周上线扫码点单。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "首批门店计划下周上线扫码点单。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P04A",
+      "dim": "项目成果",
+      "input": "面试官：订单处理时间有变化吗？\n候选人：订单处理时间从四天缩短到两天。",
+      "expected": true,
+      "before": {
+        "match": false,
+        "label": "待核实",
+        "quote": "订单处理时间从四天缩短到两天。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "订单处理时间从四天缩短到两天。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P04B",
+      "dim": "项目成果",
+      "input": "面试官：订单处理时间有变化吗？\n候选人：我们争取把订单处理时间从四天缩短到两天。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们争取把订单处理时间从四天缩短到两天。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我们争取把订单处理时间从四天缩短到两天。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P05A",
+      "dim": "指标口径",
+      "input": "面试官：满意度的分母是什么？\n候选人：满意度的分母是当月所有有效回访单。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "满意度的分母是当月所有有效回访单。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "满意度的分母是当月所有有效回访单。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P05B",
+      "dim": "指标口径",
+      "input": "面试官：满意度的分母是什么？\n候选人：满意度的分母得回去问同事。",
+      "expected": false,
+      "before": {
+        "match": false,
+        "label": "有依据",
+        "quote": "满意度的分母得回去问同事。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "满意度的分母得回去问同事。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P06A",
+      "dim": "指标口径",
+      "input": "面试官：统计点击量时，怎么处理重复点击？\n候选人：同一个账号一天点击多次也只算一次。",
+      "expected": true,
+      "before": {
+        "match": false,
+        "label": "未提及",
+        "quote": "",
+        "source": 0
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "同一个账号一天点击多次也只算一次。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P06B",
+      "dim": "指标口径",
+      "input": "面试官：统计点击量时，怎么处理重复点击？\n候选人：重复点击的处理方式我不清楚。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "未提及",
+        "quote": "",
+        "source": 0
+      },
+      "after": {
+        "match": true,
+        "label": "未提及",
+        "quote": "",
+        "source": 0
+      }
+    },
+    {
+      "id": "P07A",
+      "dim": "方案取舍",
+      "input": "面试官：为什么选批量同步？\n候选人：因为带宽有限，最后选择批量同步。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "因为带宽有限，最后选择批量同步。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "因为带宽有限，最后选择批量同步。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P07B",
+      "dim": "方案取舍",
+      "input": "面试官：为什么选批量同步？\n候选人：最后选择批量同步。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "最后选择批量同步。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "最后选择批量同步。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P08A",
+      "dim": "方案取舍",
+      "input": "面试官：为什么保留人工复核？\n候选人：误放一笔就要赔付，最终保留了人工复核，放弃全自动审核。",
+      "expected": true,
+      "before": {
+        "match": false,
+        "label": "待核实",
+        "quote": "误放一笔就要赔付，最终保留了人工复核，放弃全自动审核。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "误放一笔就要赔付，最终保留了人工复核，放弃全自动审核。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P08B",
+      "dim": "方案取舍",
+      "input": "面试官：为什么保留人工复核？\n候选人：最后保留人工复核，放弃全自动审核，具体理由得问负责人。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "最后保留人工复核，放弃全自动审核，具体理由得问负责人。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "最后保留人工复核，放弃全自动审核，具体理由得问负责人。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P09A",
+      "dim": "效果验证",
+      "input": "面试官：怎么确认新报表可靠？\n候选人：我已经抽查了二十条退款流水。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我已经抽查了二十条退款流水。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我已经抽查了二十条退款流水。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P09B",
+      "dim": "效果验证",
+      "input": "面试官：怎么确认新报表可靠？\n候选人：我准备明天抽查二十条退款流水。",
+      "expected": false,
+      "before": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我准备明天抽查二十条退款流水。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "我准备明天抽查二十条退款流水。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P10A",
+      "dim": "效果验证",
+      "input": "面试官：回访做完了吗？\n候选人：我上周回访了首批用户。",
+      "expected": true,
+      "before": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我上周回访了首批用户。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "有依据",
+        "quote": "我上周回访了首批用户。",
+        "source": 2
+      }
+    },
+    {
+      "id": "P10B",
+      "dim": "效果验证",
+      "input": "面试官：回访做完了吗？\n候选人：我上周回访了首批用户。\n面试官：是这个项目吗？\n候选人：刚才说错了，那是另一个项目，这次还没开始。",
+      "expected": false,
+      "before": {
+        "match": false,
+        "label": "有依据",
+        "quote": "我上周回访了首批用户。",
+        "source": 2
+      },
+      "after": {
+        "match": true,
+        "label": "待核实",
+        "quote": "刚才说错了，那是另一个项目，这次还没开始。",
+        "source": 4
+      }
+    }
+  ]
+}

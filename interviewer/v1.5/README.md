@@ -1,8 +1,8 @@
 # OfferPilot 面试官工作台 1.5
 
-[单文件工作台](index.html) · [上一版](../v1.4/README.md) · [复测题与逐项输出](../../tests/evidence15/)
+[下载 V1.5 工作台（ZIP 内含 HTML）](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/main/docs/OfferPilot-Interviewer-v1.5.zip) · [查看 index.html](index.html) · [上一版](../v1.4/README.md) · [复测题与逐项输出](../../tests/evidence15/)
 
-下载本目录的 index.html 后，在 Chrome 或 Edge 打开。页面离线运行，使用本地规则处理带说话人标签的文本。输入不会自动保存，刷新前请导出。只使用获准处理的去标识材料。所有内置案例均为虚构，工具不为候选人打分或作出录用决定。
+解压后，在 Chrome 或 Edge 打开 `OfferPilot-Interviewer-v1.5.html`。也可以在上方 index.html 文件页点「Download raw file」直接保存同一份 HTML。页面离线运行，使用本地规则处理带说话人标签的文本。输入不会自动保存，刷新前请导出。只使用获准处理的去标识材料。所有内置案例均为虚构，工具不为候选人打分或作出录用决定。
 
 ## 用一次更正演示三个改动
 

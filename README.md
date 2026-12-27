@@ -1,10 +1,23 @@
 # OfferPilot
 
-中文模拟面试练习工具。导入简历与岗位 JD，逐项核对申请条件、能力要求与简历中的证据。点击「练这题」，用文字、语音或视频练习 5 轮快速面试或 8 轮项目深挖。
+OfferPilot 有两个独立的 HTML 页面。面试官用它核对候选人的原话、补问缺失信息并整理纪要。求职者用它分析简历与岗位 JD，练习文字、语音或视频面试。
+
+## 最新 HTML 文件
+
+**[下载面试官工作台 V1.5（ZIP，内含一个 HTML 文件）](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/main/docs/OfferPilot-Interviewer-v1.5.zip)**
+
+解压后用 Chrome 或 Edge 打开 `OfferPilot-Interviewer-v1.5.html`，无需安装、登录或填写密钥。选择「切换示例」→「预约提醒」→「结构化纪要」，查看候选人改口后，回访记录如何变成待核实项。
+
+| 使用场景 | 最新 HTML 文件 | 操作说明 |
+| --- | --- | --- |
+| 面试官工作台 V1.5 | [interviewer/v1.5/index.html](interviewer/v1.5/index.html) | [演示步骤与复测结果](interviewer/v1.5/README.md) |
+| 求职者模拟面试 · 主分支 | [index.html](index.html) | [导入简历和 JD，开始练习](#求职者练习端) |
+
+单独下载 HTML 时，点击表格里的文件名，再点 GitHub 文件页右上角的「Download raw file」下载按钮。两个文件都叫 `index.html`，建议分别保存。GitHub 文件预览只展示源码。
 
 ## 面试官工作台 · 追问策略实验
 
-**[1.5 个人贡献、回答更正与口语计数](interviewer/v1.5/README.md)** · [下载 1.5 单文件工作台](https://raw.githubusercontent.com/ZCY-0906/OfferPilot/interviewer-v1.5.0/interviewer/v1.5/index.html)
+**[1.5 个人贡献、回答更正与口语计数](interviewer/v1.5/README.md)** · [V1.5 独立版本](https://github.com/ZCY-0906/OfferPilot/tree/interviewer-v1.5.0/interviewer/v1.5)
 
 打开「切换示例」中的「预约提醒」，查看个人分工、按用户去重和跨项目更正。两组各 20 条虚构开发用例均通过指定维度判断，详见[复测记录](tests/evidence15/)。实际业务效果尚待独立验证。
 
@@ -18,15 +31,15 @@
 
 保存 HTML 后用浏览器打开，筛选「旧版一致退回」可对照三道问题。工作台使用模拟材料评估追问，不给候选人评分。面试官端与下方求职练习端分别保留版本。根目录最新版练习页也接入了场景规则，适用于本地业务面追问，不改变外部模型接口。
 
+## 求职者练习端
+
+下载[根目录的 index.html](index.html)，用 Chrome 或 Edge 打开。导入简历与岗位 JD，核对申请条件和经历证据。点击「练这题」，开始 5 轮快速面试或 8 轮项目深挖。无需配置模型即可试用虚构的校园活动案例。
+
 ![简历和岗位材料导入页](docs/import.png)
 
 ![OfferPilot 练习页，展示校园活动项目的开场题、录音录像按钮和岗位要点](docs/preview.png)
 
-## 快速开始
-
-从 [最新发布](https://github.com/ZCY-0906/OfferPilot/releases/latest) 下载附件中的 HTML 文件，用 Chrome 或 Edge 打开。也可以下载根目录的 `index.html` 单独运行。GitHub 的源码预览不会启动面试。无需安装前端依赖或配置模型。校园活动案例为虚构示例。
-
-### 历史版本
+### 求职者练习端历史版本
 
 | 可下载版本 | 主要功能 |
 |---|---|
